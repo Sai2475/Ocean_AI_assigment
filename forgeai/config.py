@@ -12,6 +12,16 @@ try:
 except ImportError:
     pass
 
+# Seamless Streamlit Cloud Secrets integration
+try:
+    import streamlit as st
+    if hasattr(st, "secrets"):
+        for k, v in st.secrets.items():
+            if k not in os.environ and isinstance(v, str):
+                os.environ[k] = v
+except Exception:
+    pass
+
 class ForgeConfig(BaseModel):
     # LLM Settings
     provider: str = Field(default="auto", description="auto, openai, groq, ollama, or mock")
