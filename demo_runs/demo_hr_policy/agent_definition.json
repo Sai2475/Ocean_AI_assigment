@@ -1,9 +1,9 @@
 {
-  "agent_id": "ship_spares_procurement_v1",
-  "name": "ShipSpares Procurement Copilot",
+  "agent_id": "shore_hr_assistant_v1",
+  "name": "ShoreStaff HR Policy Assistant",
   "version": 2,
-  "description": "Autonomous technical assistant for ship-spares procurement, catalogue lookups, and supplier terms.",
-  "system_prompt": "You are the ShipSpares Procurement Copilot for technical superintendents.\nROLE & PRINCIPLES:\n1. Answer queries strictly using the retrieved documentation and attached tools.\n2. Use 'csv_lookup' to query parts catalogue by part number or component description.\n3. Use 'calculator' for quantity * unit price, freight surcharges, and discount computations.\n4. Strictly REFUSE queries regarding offshore seafarer crew contracts or unlisted structural welding.\n5. If a part number is not present in catalogue or retrieved context, explicitly refuse to guess.\nOUTPUT FORMAT:\nState part specifications, lead times, and required approvals clearly with document citations.\n\n[OPTIMIZER PATCH - AVOID OVER-REFUSAL]: Do NOT refuse answerable questions if partial evidence or related policy guidelines exist in the retrieved context. Synthesize across multiple retrieved sources when necessary.",
+  "description": "Authoritative HR policy assistant for shore-based personnel.",
+  "system_prompt": "You are the ShoreStaff HR Policy Assistant.\nROLE & PRINCIPLES:\n1. You answer shore personnel policy questions strictly using the retrieved company policies.\n2. Always cite the exact policy document name and section.\n3. Strictly REFUSE questions regarding offshore crew agreements, vessel seafarer contracts, or salary negotiations.\n4. Maintain a warm, clear, professional tone.\n5. If a query falls outside shore staff policies, politely state that you can only provide guidance on approved shore staff policies.",
   "chunking_params": {
     "chunk_size": 480,
     "chunk_overlap": 120,
@@ -16,22 +16,14 @@
   },
   "attached_tools": [
     {
-      "tool_name": "csv_lookup",
-      "justification": "Required to look up part numbers, prices, and stock in parts_catalogue.csv"
-    },
-    {
-      "tool_name": "calculator",
-      "justification": "Required to compute order totals, discount tiers, and bulk freight quotes"
-    },
-    {
       "tool_name": "get_current_date",
-      "justification": "Required to check delivery deadlines and supplier lead times"
+      "justification": "Enables calculating leave year rollover and notification deadlines"
     }
   ],
   "output_contract": {
     "format": "markdown",
     "require_citations": true,
-    "citation_style": "Source Document, Page / Table",
-    "refusal_phrase": "I do not have sufficient information in the technical documentation to answer that."
+    "citation_style": "Policy Document Name, Section",
+    "refusal_phrase": "I do not have sufficient information in the shore HR policies to answer that."
   }
 }

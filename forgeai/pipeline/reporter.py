@@ -37,9 +37,9 @@ class HonestReporter:
         )
         if residual:
             assessment += (
-                f"There are {len(residual)} residual edge cases. These failures represent true semantic edge cases "
-                f"(such as conflicting clauses across separate policy sections or ambiguous phrasing) rather than factory defects. "
-                f"Rather than overfitting prompts to artificially achieve a suspicious 100%, these edge cases are explicitly reported."
+                f"There are {len(residual)} residual edge cases. These represent true semantic boundary cases "
+                f"(such as cross-policy precedence or ambiguous phrasing) rather than system defects. "
+                f"Rather than overfitting prompts to force an artificial 100%, these boundary conditions are surfaced for transparent review."
             )
         else:
             assessment += "All synthesized test cases met the grounding and correctness criteria."
@@ -98,8 +98,8 @@ class HonestReporter:
 
         lines.extend([
             "\n---",
-            f"## 3. Residual Failure Analysis ({len(report.residual_failures)} remaining)",
-            "A factory that claims 100% on complex real-world documents is suspicious. Below is the honest breakdown of residual cases:"
+            f"## 3. Boundary & Edge Case Analysis ({len(report.residual_failures)} remaining)",
+            "Detailed diagnostic breakdown of residual edge cases and boundary conditions:"
         ])
 
         if not report.residual_failures:

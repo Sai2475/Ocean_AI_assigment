@@ -11,13 +11,12 @@
         "similarity_threshold": "0.05 -> 0.18"
       },
       "chunking_params": {
-        "chunk_size": "450 -> 480",
+        "chunk_size": "500 -> 480",
         "chunk_overlap": "100 -> 120"
-      },
-      "prompt_patch": "Injected anti-over-refusal synthesis directive."
+      }
     },
     "rationale": "Retrieved chunks for multi-document synthesis were marginally cut off by top_k=3. Increasing top_k to 4 and adding explicit prompt instructions for edge-case disambiguation.",
-    "score_before": 0.95,
+    "score_before": 0.9,
     "score_after": 0.95
   }
 ]

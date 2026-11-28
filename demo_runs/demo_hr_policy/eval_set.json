@@ -3,46 +3,47 @@
   "cases": [
     {
       "case_id": "TC_001",
-      "query": "How many days of annual leave am I entitled to if I have been with the company for 2 years?",
+      "query": "What is the annual leave entitlement for full-time shore staff in their first two years of service?",
       "category": "answerable",
       "expected_grounding_docs": [
         "Shore_Leave_Policy.pdf"
       ],
       "expected_key_facts": [
-        "20 business days",
-        "First two years of continuous service"
+        "20 days",
+        "full-time",
+        "leave"
       ],
       "should_refuse": false,
-      "rationale": "Directly grounded in Policy HR-014, Section 1. The document explicitly states 20 business days for the first two years."
+      "rationale": "Automated evaluation benchmark case for answerable"
     },
     {
       "case_id": "TC_002",
-      "query": "What is the annual leave entitlement after completing three years of service?",
+      "query": "Can untaken annual leave days be carried forward into the next calendar year, and what is the maximum?",
       "category": "answerable",
       "expected_grounding_docs": [
         "Shore_Leave_Policy.pdf"
       ],
       "expected_key_facts": [
-        "25 business days",
-        "Upon completing three years of continuous service"
+        "5 days",
+        "carry forward",
+        "March 31"
       ],
       "should_refuse": false,
-      "rationale": "Directly grounded in Policy HR-014, Section 1. The document specifies the increase to 25 days after 3 years."
+      "rationale": "Automated evaluation benchmark case for answerable"
     },
     {
       "case_id": "TC_003",
-      "query": "How much notice do I need to give if I want to take 5 consecutive days of leave?",
+      "query": "What documentation is required if a shore employee is absent due to sickness for more than three consecutive days?",
       "category": "answerable",
       "expected_grounding_docs": [
         "Shore_Leave_Policy.pdf"
       ],
       "expected_key_facts": [
-        "2 weeks written notice",
-        "To line manager",
-        "For 5 or more consecutive business days"
+        "medical certificate",
+        "doctor"
       ],
       "should_refuse": false,
-      "rationale": "Directly grounded in Policy HR-014, Section 1. The notice requirement is explicitly stated for requests of 5+ days."
+      "rationale": "Automated evaluation benchmark case for answerable"
     },
     {
       "case_id": "TC_004",

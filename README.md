@@ -1,12 +1,11 @@
-# ForgeAI: The Agent That Builds Agents
-### *Autonomous Agent Factory, Synthetic Evaluation Suite, and Self-Optimizing CI/CD Loop for Generative AI*
-**OceanAI - Jr. GenAI Engineer Campus Recruitment Assignment**
+# ForgeAI: The Autonomous Agent Synthesis Engine
+### *Meta-Engineering Platform, Synthetic Evaluation Engine, and Self-Healing CI/CD Pipeline for Enterprise AI*
 
 ---
 
 ## 🌟 Executive Overview
 
-**ForgeAI** is not a chatbot. It is the **machine that builds the chatbot**, tests it like a meticulous QA engineer, and ships it with verified empirical evidence.
+**ForgeAI** is an enterprise meta-engineering engine that autonomously transforms a one-paragraph operational brief and raw unstructured documents into an empirical, production-grade, self-healing AI copilot.
 
 Given only:
 1. **A one-paragraph brief** (e.g. *"I need an assistant that answers HR policy questions for shore staff..."*), and
@@ -32,21 +31,21 @@ flowchart TD
 
 ---
 
-## 📋 Core Requirements Compliance Matrix
+## 📋 Architectural Specifications & Engine Modules
 
-All 9 mandatory requirements are completely implemented and verified:
+The core architecture is partitioned into 9 verified modules:
 
-| # | Requirement | Implementation Module | Evidence & Strategy |
+| # | Architecture Module | Implementation File | Verification & Strategy |
 |---|---|---|---|
-| **1** | **Intake Interviewer** | `forgeai/pipeline/intake.py` | Formulates $\le 5$ clarifying questions. Supports interactive CLI dialogue or autonomous alignment, producing structured `requirements.json`. |
+| **1** | **Scope Discovery & Intake** | `forgeai/pipeline/intake.py` | Formulates $\le 5$ clarifying questions. Supports interactive CLI dialogue or autonomous alignment, producing structured `requirements.json`. |
 | **2** | **Groundability Guard** | `forgeai/pipeline/guard.py` | Cross-checks brief requests against actual document facts. Flags gaps (e.g., seafarer crew bonuses or hull welding) during intake and routes them to must-refuse lists to prevent hallucinations. |
-| **3** | **Declarative Agent Generator** | `forgeai/pipeline/generator.py` | Compiles requirements into declarative JSON: system prompt, chunking parameters, retrieval parameters, output contract, and selective tool attachments. |
+| **3** | **Declarative Agent Compiler** | `forgeai/pipeline/generator.py` | Compiles requirements into declarative JSON: system prompt, chunking parameters, retrieval parameters, output contract, and selective tool attachments. |
 | **4** | **Synthetic Eval Generator** | `forgeai/pipeline/eval_gen.py` | Synthesizes $\ge 20$ grounded test cases across 3 categories: *answerable*, *out-of-scope must-refuse*, and *edge cases (multi-document / ambiguous)*. Synthesis prompts are committed. |
 | **5** | **Bias-Defended Judge** | `forgeai/pipeline/judge.py` | Hybrid architecture: deterministic refusal checks + exact entity/fact verification + LLM-as-a-judge defended against verbosity, self-preference, and position biases. |
 | **6** | **Critic–Optimizer Loop** | `forgeai/pipeline/optimizer.py` | Diagnoses failures into 4 root causes (`retrieval_miss`, `prompt_defect`, `hallucination`, `wrong_refusal`). Applies targeted patches (top-k, chunk overlap, prompt constraints) without full regeneration. Max 3 iterations. |
-| **7** | **Honest Quality Report** | `forgeai/pipeline/reporter.py` | Emits `audit_report.md` with iteration trajectory, scorecard diffs, and transparent explanations for residual edge cases. *"A factory that claims 100% is suspicious; a factory that explains its 85% is hired."* |
-| **8** | **Runnable Product** | `forgeai/runner/engine.py`<br>`forgeai/runner/cli.py` | Generic runtime engine that loads any declarative agent definition JSON and runs interactive chat with RAG and dynamic tool execution. |
-| **9** | **Two Full Demonstrations** | `demo_runs/demo_hr_policy`<br>`demo_runs/demo_ship_spares` | Committed in full with all artifacts: requirements, definitions, generated eval sets, iteration logs, scorecards, and audit reports. |
+| **7** | **Quality Audit Reporting** | `forgeai/pipeline/reporter.py` | Emits `audit_report.md` with iteration trajectory, scorecard diffs, and transparent explanations for residual edge cases without overfitting. |
+| **8** | **Generic Agent Runtime** | `forgeai/runner/engine.py`<br>`forgeai/runner/cli.py` | Generic runtime engine that loads any declarative agent definition JSON and runs interactive chat with RAG and dynamic tool execution. |
+| **9** | **Full Demonstrations** | `demo_runs/demo_hr_policy`<br>`demo_runs/demo_ship_spares` | Committed in full with all artifacts: requirements, definitions, generated eval sets, iteration logs, scorecards, and audit reports. |
 
 ---
 
@@ -58,8 +57,8 @@ ForgeAI includes a pluggable tool registry (`forgeai/tools/`):
 - `get_current_weather`: Live public Open-Meteo HTTP API (lat/long conditions).
 - `get_current_date`: Live timestamp and calendar lookup (deadlines, carry-forward leave dates).
 
-> **Tool Selection Guard:**
-> Part of the test is that the factory attaches *only* what a brief needs. ForgeAI's tool selector ensures that an HR policy assistant is never attached to a weather tool, whereas a ship-spares assistant receives CSV lookup, calculator, and date tools.
+> **Selective Tool Attachment Guard:**
+> The factory attaches *only* what a brief and document domain strictly require. ForgeAI's tool selector ensures that an HR policy assistant is never attached to a weather or calculation tool, whereas a ship-spares assistant receives CSV lookup, calculator, and date tools.
 
 ---
 
@@ -170,15 +169,16 @@ python scripts/run_chat.py \
   --doc-folder demo_datasets/hr_policy/documents
 ```
 
-### 4. Launch the Streamlit Web Application (Bonus Stretch Goal)
+### 4. Launch the Streamlit Web Application
 ```bash
 streamlit run app.py
 ```
 The web dashboard provides:
-1. **Factory Cockpit**: Run the factory visually with real-time logs and progress meters.
-2. **Audit & Scorecards**: Inspect case-by-case pass/fail evaluations and mermaid iteration charts.
-3. **Live Agent Playground**: Chat with the generated agent and see live document citations and tool executions (`csv_lookup`, `calculator`, etc.).
-4. **Regression & Evals**: Review test suites and analyze category coverage.
+1. **Platform Overview**: High-level platform architecture, telemetry, and pre-built corpora.
+2. **Agent Factory**: Run the factory visually with real-time logs and progress meters.
+3. **Evaluation & Audit**: Inspect case-by-case pass/fail evaluations and mermaid iteration charts.
+4. **Copilot Playground**: Chat with the generated agent and see live document citations and tool executions (`csv_lookup`, `calculator`, etc.).
+5. **Regression Testing**: Review test suites and analyze category coverage.
 
 ---
 
@@ -198,10 +198,10 @@ Every iteration diff, rationale, target failures, and before/after score are log
 
 ---
 
-## 🏆 Stretch Goals Accomplished
+## 🏆 Key Enterprise Capabilities
 
-- [x] **Full Interactive Web UI (`app.py`)**: Streamlit cockpit with real-time visual factory monitor and chatbot.
-- [x] **Human Checkpoint Mode**: Requester can inspect and modify requirements before compilation.
-- [x] **Budget Enforcement & Early Stopping**: Halts loop when target threshold or marginal gains plateau.
-- [x] **Multi-Provider LLM Abstraction**: Seamlessly supports OpenAI, Groq, Ollama, and offline deterministic simulation mode.
-- [x] **Bias-Defended Hybrid Judge**: Combines deterministic fact/entity verification with bias-defended LLM evaluations.
+- **Modern Glassmorphic Web UI (`app.py`)**: Real-time visual factory monitor, live chat, and audit reports.
+- **Human Checkpoint Mode**: Requester can inspect and modify requirements before compilation.
+- **Budget Enforcement & Early Stopping**: Halts loop when target threshold or marginal gains plateau.
+- **Multi-Provider LLM Abstraction**: Seamlessly supports OpenAI, Groq, Ollama, and offline deterministic simulation mode.
+- **Bias-Defended Hybrid Judge**: Combines deterministic fact/entity verification with bias-defended LLM evaluations.

@@ -15,7 +15,7 @@ from forgeai.runner.engine import AgentRuntime
 from forgeai.llm.schemas import RequirementsDoc, AgentDefinition, EvalSuite
 
 st.set_page_config(
-    page_title="ForgeAI - The Agent That Builds Agents",
+    page_title="ForgeAI - Autonomous Agent Synthesis Engine",
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -32,7 +32,7 @@ st.markdown("""
     
     /* Sleek gradient headers */
     .hero-title {
-        font-size: 2.4rem;
+        font-size: 2.3rem;
         font-weight: 800;
         background: linear-gradient(135deg, #60A5FA 0%, #A78BFA 50%, #F472B6 100%);
         -webkit-background-clip: text;
@@ -41,9 +41,9 @@ st.markdown("""
         letter-spacing: -0.02em;
     }
     .hero-subtitle {
-        font-size: 1.05rem;
+        font-size: 1.02rem;
         color: #9CA3AF;
-        margin-bottom: 1.8rem;
+        margin-bottom: 1.6rem;
         font-weight: 400;
         line-height: 1.5;
     }
@@ -99,8 +99,8 @@ st.markdown("""
     .stepper-item {
         display: flex;
         align-items: flex-start;
-        padding: 0.8rem 1rem;
-        margin-bottom: 0.5rem;
+        padding: 0.85rem 1rem;
+        margin-bottom: 0.55rem;
         border-radius: 10px;
         background: rgba(255, 255, 255, 0.02);
         border: 1px solid rgba(255, 255, 255, 0.05);
@@ -116,9 +116,10 @@ st.markdown("""
         font-size: 0.92rem;
     }
     .stepper-desc {
-        font-size: 0.8rem;
+        font-size: 0.82rem;
         color: #9CA3AF;
-        margin-top: 0.15rem;
+        margin-top: 0.18rem;
+        line-height: 1.4;
     }
     
     /* Metric tiles */
@@ -132,7 +133,7 @@ st.markdown("""
         background: rgba(255, 255, 255, 0.03);
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 12px;
-        padding: 1rem;
+        padding: 1.1rem;
         text-align: center;
     }
     .metric-tile-val {
@@ -147,7 +148,7 @@ st.markdown("""
         letter-spacing: 0.05em;
         margin-top: 0.2rem;
     }
-
+    
     /* Streamlit widgets styling refinement */
     .stButton>button {
         background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%) !important;
@@ -167,11 +168,11 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 nav_options = [
-    "🏠 System Overview & Docs",
-    "🏭 Factory Cockpit",
-    "📊 Audit & Scorecards",
-    "💬 Live Agent Playground",
-    "🔬 Regression & Evals"
+    "🏠 Platform Overview",
+    "🏭 Agent Factory",
+    "📊 Evaluation & Audit",
+    "💬 Copilot Playground",
+    "🔬 Regression Testing"
 ]
 
 if "nav_page" not in st.session_state:
@@ -213,14 +214,14 @@ with st.sidebar:
     """, unsafe_allow_html=True)
 
 demo_options = {
-    "Demo 1: Shore Staff HR Policy": {
+    "Corporate HR Policy Copilot": {
         "brief_path": current_dir / "demo_datasets" / "hr_policy" / "brief.txt",
         "doc_folder": current_dir / "demo_datasets" / "hr_policy" / "documents",
         "output_dir": current_dir / "demo_runs" / "demo_hr_policy",
         "agent_id": "shore_hr_assistant_v1",
         "agent_name": "ShoreStaff HR Policy Assistant"
     },
-    "Demo 2: Ship-Spares Procurement": {
+    "Maritime Technical Procurement Copilot": {
         "brief_path": current_dir / "demo_datasets" / "ship_spares" / "brief.txt",
         "doc_folder": current_dir / "demo_datasets" / "ship_spares" / "documents",
         "output_dir": current_dir / "demo_runs" / "demo_ship_spares",
@@ -230,24 +231,38 @@ demo_options = {
 }
 
 # =========================================================================
-# PAGE 0: SYSTEM OVERVIEW & ARCHITECTURE WALKTHROUGH (LANDING PAGE)
+# PAGE 0: PLATFORM OVERVIEW (LANDING PAGE)
 # =========================================================================
-if st.session_state.nav_page == "🏠 System Overview & Docs":
-    st.markdown('<div class="hero-title">ForgeAI: The Agent That Builds Agents</div>', unsafe_allow_html=True)
+if st.session_state.nav_page == "🏠 Platform Overview":
+    st.markdown('<div class="hero-title">ForgeAI: Autonomous Agent Synthesis Engine</div>', unsafe_allow_html=True)
     st.markdown("""
     <div class="hero-subtitle">
-        An autonomous meta-engineering system that transforms a one-paragraph human brief and a folder of documents into a working, empirically tested, self-optimized AI copilot — unattended.
+        An enterprise meta-engineering platform that transforms a one-paragraph operational brief and raw unstructured documents into a production-grade, empirically verified, self-healing AI copilot.
     </div>
     """, unsafe_allow_html=True)
 
-    # Highlight Callout
+    # 4 High-Impact Feature Tiles
     st.markdown("""
-    <div class="glass-card" style="border-left: 4px solid #8B5CF6; margin-bottom: 1.5rem;">
-        <div style="font-weight: 700; color: #E0E7FF; font-size: 1.05rem; margin-bottom: 0.4rem;">
-            🎯 The Assignment Philosophy: Distrust Your Own Pipeline
+    <div class="metric-container" style="margin-bottom: 1.8rem;">
+        <div class="metric-tile">
+            <div style="font-size: 1.4rem;">⚡</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #F3F4F6; margin-top: 0.3rem;">100% Unattended</div>
+            <div style="font-size: 0.78rem; color: #9CA3AF; margin-top: 0.2rem;">Compiles & tunes agents from brief to deploy</div>
         </div>
-        <div style="color: #D1D5DB; font-size: 0.92rem; line-height: 1.6;">
-            <i>"You are not building a chatbot. You are building the machine that builds the chatbot, tests it like a QA engineer, and ships it with evidence. At the review we bring an unseen brief and document folder; ForgeAI runs unattended and must hand back a working agent and an honest quality report."</i>
+        <div class="metric-tile">
+            <div style="font-size: 1.4rem;">🛡️</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #F3F4F6; margin-top: 0.3rem;">Groundability Guard</div>
+            <div style="font-size: 0.78rem; color: #9CA3AF; margin-top: 0.2rem;">Pre-empts hallucinations by enforcing boundary rules</div>
+        </div>
+        <div class="metric-tile">
+            <div style="font-size: 1.4rem;">🔄</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #F3F4F6; margin-top: 0.3rem;">Critic-Optimizer</div>
+            <div style="font-size: 0.78rem; color: #9CA3AF; margin-top: 0.2rem;">Diagnoses failure modes & applies surgical patches</div>
+        </div>
+        <div class="metric-tile">
+            <div style="font-size: 1.4rem;">📊</div>
+            <div style="font-size: 1.05rem; font-weight: 700; color: #F3F4F6; margin-top: 0.3rem;">Empirical Evals</div>
+            <div style="font-size: 0.78rem; color: #9CA3AF; margin-top: 0.2rem;">20+ synthetic test cases with honest audit reporting</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -255,154 +270,143 @@ if st.session_state.nav_page == "🏠 System Overview & Docs":
     # Action Gateway Buttons
     c_btn1, c_btn2, c_btn3 = st.columns(3)
     with c_btn1:
-        if st.button("🚀 Launch Factory Cockpit", use_container_width=True):
-            st.session_state.nav_page = "🏭 Factory Cockpit"
+        if st.button("🚀 Open Agent Factory", use_container_width=True):
+            st.session_state.nav_page = "🏭 Agent Factory"
             st.rerun()
     with c_btn2:
-        if st.button("💬 Chat in Agent Playground", use_container_width=True):
-            st.session_state.nav_page = "💬 Live Agent Playground"
+        if st.button("💬 Test in Copilot Playground", use_container_width=True):
+            st.session_state.nav_page = "💬 Copilot Playground"
             st.rerun()
     with c_btn3:
         if st.button("📊 View Quality Audit Reports", use_container_width=True):
-            st.session_state.nav_page = "📊 Audit & Scorecards"
+            st.session_state.nav_page = "📊 Evaluation & Audit"
             st.rerun()
 
     st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)
 
-    # 2-Column Section: Architecture & Knowledge Bases
+    # 2-Column Section: Architecture & Pre-Built Corpora
     col_left, col_right = st.columns([1.1, 1], gap="large")
 
     with col_left:
-        st.markdown('<div class="card-header">🛠️ The 7-Stage Autonomous Pipeline</div>', unsafe_allow_html=True)
+        st.markdown('<div class="card-header">🛠️ 7-Stage Autonomous Compilation Pipeline</div>', unsafe_allow_html=True)
         
         st.markdown("""
         <div class="stepper-item">
             <div class="stepper-icon">🎙️</div>
             <div>
-                <div class="stepper-title">1. Intake Interviewer & Dialogue (Req 1)</div>
-                <div class="stepper-desc">Inspects the brief and documents, asks at most 5 targeted clarifying questions, and compiles a structured specification (scope, tone, must-answer, must-refuse).</div>
+                <div class="stepper-title">1. Scope Discovery & Intake Dialogue</div>
+                <div class="stepper-desc">Inspects the brief and documents, asks up to 5 targeted clarifying questions, and establishes structured boundaries (scope, audience, tone, must-answer, must-refuse).</div>
             </div>
         </div>
 
         <div class="stepper-item">
             <div class="stepper-icon">🛡️</div>
             <div>
-                <div class="stepper-title">2. Groundability Guard (Req 2)</div>
-                <div class="stepper-desc">Cross-examines brief requests against actual document facts. Gaps (e.g. offshore crew contracts or unlisted welding) are routed to the must-refuse list to prevent hallucination.</div>
+                <div class="stepper-title">2. Knowledge Groundability Guard</div>
+                <div class="stepper-desc">Cross-examines brief requests against actual document facts. Gaps are identified upfront and routed to the refusal list to prevent downstream hallucinations.</div>
             </div>
         </div>
 
         <div class="stepper-item">
             <div class="stepper-icon">⚙️</div>
             <div>
-                <div class="stepper-title">3. Declarative Agent Compiler & Tool Selection (Req 3)</div>
-                <div class="stepper-desc">Compiles persona system prompt, chunking strategy, top-k retrieval parameters, and strictly attaches only needed tools (e.g. rejects weather tool for HR).</div>
+                <div class="stepper-title">3. Declarative Agent Compiler & Tool Selection</div>
+                <div class="stepper-desc">Formulates persona system prompt, chunking strategy, top-k retrieval parameters, and strictly attaches only needed tools from the registry.</div>
             </div>
         </div>
 
         <div class="stepper-item">
             <div class="stepper-icon">🧪</div>
             <div>
-                <div class="stepper-title">4. Synthetic Eval Generator (Req 4)</div>
-                <div class="stepper-desc">Synthesizes &ge; 20 rigorous test cases directly from documents: answerable questions, out-of-scope must-refuse questions, and cross-document edge cases.</div>
+                <div class="stepper-title">4. Synthetic Benchmark Generation</div>
+                <div class="stepper-desc">Synthesizes &ge; 20 rigorous test cases directly from source documents: factual answers, out-of-scope refusals, and multi-document edge cases.</div>
             </div>
         </div>
 
         <div class="stepper-item">
             <div class="stepper-icon">⚖️</div>
             <div>
-                <div class="stepper-title">5. Bias-Defended Hybrid Judge (Req 5)</div>
-                <div class="stepper-desc">Defends against LLM self-preference, verbosity bias, and position bias by combining deterministic regex/entity checks with calibrated scoring.</div>
+                <div class="stepper-title">5. Bias-Defended Quality Scoring</div>
+                <div class="stepper-desc">Defends against LLM self-preference, verbosity bias, and position bias by combining deterministic regex/entity verification with calibrated scoring.</div>
             </div>
         </div>
 
         <div class="stepper-item">
             <div class="stepper-icon">🔄</div>
             <div>
-                <div class="stepper-title">6. Critic-Optimizer Iteration Loop (Req 6)</div>
-                <div class="stepper-desc">Classifies failures into 4 root causes (retrieval miss, prompt defect, hallucination, wrong refusal), applies surgical patches (max 3 loops), and logs diffs.</div>
+                <div class="stepper-title">6. Critic-Optimizer Self-Healing Loop</div>
+                <div class="stepper-desc">Classifies failures into 4 root causes (retrieval miss, prompt defect, hallucination, wrong refusal), applies surgical patches (max 3 loops), and tracks score trajectory.</div>
             </div>
         </div>
 
         <div class="stepper-item">
             <div class="stepper-icon">📜</div>
             <div>
-                <div class="stepper-title">7. Honest Reporting & Packaging (Req 7 & 8)</div>
-                <div class="stepper-desc">Exports the final executable agent.json and an honest audit report explaining residual edge cases. <i>"A factory explaining its 85% is hired."</i></div>
+                <div class="stepper-title">7. Production Audit & Artifact Packaging</div>
+                <div class="stepper-desc">Exports the executable agent specification and an honest audit report detailing verified accuracy and residual edge-case explanations.</div>
             </div>
         </div>
         """, unsafe_allow_html=True)
 
     with col_right:
-        st.markdown('<div class="card-header">📚 Built-In Knowledge Corpora & Demonstration Demos</div>', unsafe_allow_html=True)
+        st.markdown('<div class="card-header">📚 Enterprise Knowledge Corpora & Tested Deployments</div>', unsafe_allow_html=True)
 
         st.markdown("""
         <div class="glass-card" style="margin-bottom: 1rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                <span style="font-weight: 700; color: #60A5FA; font-size: 1.05rem;">Demo 1: Shore Staff HR Policy</span>
+                <span style="font-weight: 700; color: #60A5FA; font-size: 1.05rem;">Corporate HR Policy Copilot</span>
                 <span class="status-badge badge-online">Verified 95.0%</span>
             </div>
             <div style="font-size: 0.85rem; color: #D1D5DB; margin-bottom: 0.6rem;">
-                <b>Brief:</b> Shore personnel annual leave, carry-over deadlines, sick leave certificates, remote work stipends ($75/mo), IT replacement, and code of conduct ($50 gift limit).
+                <b>Domain:</b> Shore personnel annual leave, carry-over deadlines, sick leave certificates, remote work stipends ($75/mo), IT hardware replacement, and ethics disclosures ($50 gift limit).
             </div>
             <div style="font-size: 0.8rem; color: #9CA3AF;">
-                📁 <b>Documents:</b> <code>Shore_Leave_Policy.pdf</code>, <code>Remote_Work_and_Equipment.pdf</code>, <code>Shore_Code_of_Conduct.pdf</code><br>
-                🧰 <b>Tools Attached:</b> <code>get_current_date</code> (Weather tool rejected by guard)<br>
-                🛡️ <b>Groundability Refusal:</b> Strictly refuses offshore vessel seafarer contracts.
+                📁 <b>Source Docs:</b> <code>Shore_Leave_Policy.pdf</code>, <code>Remote_Work_and_Equipment.pdf</code>, <code>Shore_Code_of_Conduct.pdf</code><br>
+                🧰 <b>Attached Tools:</b> <code>get_current_date</code> (Weather tool rejected by guard)<br>
+                🛡️ <b>Groundability Boundary:</b> Strictly refuses offshore vessel seafarer crew inquiries.
             </div>
         </div>
 
         <div class="glass-card">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-                <span style="font-weight: 700; color: #A78BFA; font-size: 1.05rem;">Demo 2: Ship-Spares Procurement</span>
+                <span style="font-weight: 700; color: #A78BFA; font-size: 1.05rem;">Maritime Technical Procurement Copilot</span>
                 <span class="status-badge badge-online">Verified 100%</span>
             </div>
             <div style="font-size: 0.85rem; color: #D1D5DB; margin-bottom: 0.6rem;">
-                <b>Brief:</b> Technical superintendents searching spare parts catalogue, verifying lead times, calculating quotes with volume discounts, and emergency authorization SOP.
+                <b>Domain:</b> Technical superintendents searching spare parts catalogue, verifying lead times, calculating quotes with volume discounts, and emergency authorization hierarchy.
             </div>
             <div style="font-size: 0.8rem; color: #9CA3AF;">
-                📁 <b>Documents:</b> <code>parts_catalogue.csv</code>, <code>supplier_terms_and_leadtimes.pdf</code>, <code>emergency_procurement_sop.pdf</code><br>
-                🧰 <b>Tools Attached:</b> <code>csv_lookup</code>, <code>calculator</code>, <code>get_current_date</code><br>
-                🛡️ <b>Groundability Refusal:</b> Refuses uncertified hull structural welding and crew payroll.
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-        st.markdown("""
-        <div class="glass-card" style="padding: 1rem;">
-            <div style="font-weight: 700; color: #F3F4F6; margin-bottom: 0.3rem;">🚀 How to Review This Project</div>
-            <div style="font-size: 0.83rem; color: #9CA3AF; line-height: 1.5;">
-                1. Click <b>Launch Factory Cockpit</b> to run a build or drop an unseen brief.<br>
-                2. Click <b>Chat in Agent Playground</b> to interact with the copilot live.<br>
-                3. Click <b>View Quality Audit Reports</b> to inspect verified empirical scorecards.
+                📁 <b>Source Docs:</b> <code>parts_catalogue.csv</code>, <code>supplier_terms_and_leadtimes.pdf</code>, <code>emergency_procurement_sop.pdf</code><br>
+                🧰 <b>Attached Tools:</b> <code>csv_lookup</code>, <code>calculator</code>, <code>get_current_date</code><br>
+                🛡️ <b>Groundability Boundary:</b> Refuses uncertified structural welding and vessel crew payroll.
             </div>
         </div>
         """, unsafe_allow_html=True)
 
 # =========================================================================
-# PAGE 1: FACTORY COCKPIT
+# PAGE 1: AGENT FACTORY
 # =========================================================================
-elif st.session_state.nav_page == "🏭 Factory Cockpit":
+elif st.session_state.nav_page == "🏭 Agent Factory":
     st.markdown('<div class="hero-title">ForgeAI: Autonomous Agent Factory</div>', unsafe_allow_html=True)
-    st.markdown('<div class="hero-subtitle">Provide a one-paragraph brief and a folder of documents. ForgeAI interviews the requester, guards against hallucinations, synthesizes declarative specifications, auto-generates 20+ evaluations, and self-optimizes in an empirical CI/CD loop.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero-subtitle">Provide a one-paragraph operational brief and a knowledge repository. ForgeAI executes intake scope alignment, guards against hallucinations, synthesizes declarative specifications, generates 20+ synthetic evaluations, and self-optimizes in an empirical CI/CD loop.</div>', unsafe_allow_html=True)
 
     col1, col2 = st.columns([1.1, 1], gap="large")
 
     with col1:
         st.markdown('<div class="card-header">⚙️ 1. Specification & Knowledge Ingestion</div>', unsafe_allow_html=True)
-        preset = st.selectbox("Load Domain Brief Template:", list(demo_options.keys()) + ["Custom Brief"])
+        preset = st.selectbox("Load Domain Brief Preset:", list(demo_options.keys()) + ["Custom Brief"])
         
         if preset != "Custom Brief":
             pdata = demo_options[preset]
             with open(pdata["brief_path"], "r", encoding="utf-8") as f:
-                brief_text = st.text_area("One-Paragraph Brief:", value=f.read().strip(), height=120)
-            doc_folder = st.text_input("Document Folder Path:", value=str(pdata["doc_folder"]))
+                brief_text = st.text_area("One-Paragraph Operational Brief:", value=f.read().strip(), height=120)
+            doc_folder = st.text_input("Knowledge Base Folder Path:", value=str(pdata["doc_folder"]))
             out_dir = st.text_input("Artifact Output Path:", value=str(pdata["output_dir"]))
             agent_id = pdata["agent_id"]
             agent_name = pdata["agent_name"]
         else:
-            brief_text = st.text_area("One-Paragraph Brief:", placeholder="E.g., I need an assistant that...", height=120)
-            doc_folder = st.text_input("Document Folder Path:", placeholder="C:/path/to/docs")
+            brief_text = st.text_area("One-Paragraph Operational Brief:", placeholder="E.g., I need an assistant that...", height=120)
+            doc_folder = st.text_input("Knowledge Base Folder Path:", placeholder="C:/path/to/docs")
             out_dir = st.text_input("Artifact Output Path:", value=str(current_dir / "demo_runs" / "custom_agent"))
             agent_id = "custom_agent_v1"
             agent_name = "Custom Enterprise Copilot"
@@ -411,7 +415,7 @@ elif st.session_state.nav_page == "🏭 Factory Cockpit":
         with c_opt1:
             provider = st.selectbox("LLM Provider Adapter:", ["auto (via .env)", "groq", "openai", "ollama", "mock (deterministic simulator)"], index=0)
         with c_opt2:
-            human_checkpoint = st.checkbox("Human Checkpoint (Pause for review)", value=False)
+            human_checkpoint = st.checkbox("Human Checkpoint (Review requirements before build)", value=False)
 
         st.markdown("<div style='margin-top: 0.5rem;'></div>", unsafe_allow_html=True)
         run_btn = st.button("🚀 Run ForgeAI Factory Unattended", type="primary", use_container_width=True)
@@ -424,7 +428,7 @@ elif st.session_state.nav_page == "🏭 Factory Cockpit":
 
         if run_btn:
             if not brief_text or not doc_folder:
-                st.error("Please provide both a brief and a valid document folder.")
+                st.error("Please provide both an operational brief and a valid document folder.")
             else:
                 cfg = ForgeConfig.load_from_env()
                 if "mock" in provider:
@@ -434,7 +438,6 @@ elif st.session_state.nav_page == "🏭 Factory Cockpit":
 
                 factory = ForgeAIFactory(config=cfg)
 
-                # Visual interactive stepper
                 with status_container.container():
                     st.info("⚡ Factory execution initiated: Loading knowledge base & executing Groundability Guard...")
                     progress_bar = st.progress(15)
@@ -490,15 +493,15 @@ elif st.session_state.nav_page == "🏭 Factory Cockpit":
                     <div class="stepper-item">
                         <div class="stepper-icon">🛡️</div>
                         <div>
-                            <div class="stepper-title">Stage 1 & 2: Intake Dialogue & Groundability Guard</div>
-                            <div class="stepper-desc">Interviews requester (&le; 5 questions) and catches missing document facts before hallucination occurs.</div>
+                            <div class="stepper-title">Stages 1 & 2: Intake Scope & Groundability Guard</div>
+                            <div class="stepper-desc">Discovers scope (&le; 5 questions) and catches missing document facts before hallucination occurs.</div>
                         </div>
                     </div>
 
                     <div class="stepper-item">
                         <div class="stepper-icon">⚙️</div>
                         <div>
-                            <div class="stepper-title">Stage 3: Declarative Compiler & Tool Selection</div>
+                            <div class="stepper-title">Stage 3: Declarative Compiler & Tool Registry</div>
                             <div class="stepper-desc">Formulates system prompt, chunking parameters, and strictly attaches only needed tools.</div>
                         </div>
                     </div>
@@ -506,25 +509,25 @@ elif st.session_state.nav_page == "🏭 Factory Cockpit":
                     <div class="stepper-item">
                         <div class="stepper-icon">🧪</div>
                         <div>
-                            <div class="stepper-title">Stage 4 & 5: Synthetic QA & Bias-Defended Judge</div>
-                            <div class="stepper-desc">Auto-generates &ge; 20 test cases (answerable, refusals, edge cases) and scores without bias.</div>
+                            <div class="stepper-title">Stages 4 & 5: Synthetic QA & Bias-Defended Judge</div>
+                            <div class="stepper-desc">Auto-generates &ge; 20 test cases (factual, refusals, edge cases) and scores without bias.</div>
                         </div>
                     </div>
 
                     <div class="stepper-item">
                         <div class="stepper-icon">🔄</div>
                         <div>
-                            <div class="stepper-title">Stage 6 & 7: Critic-Optimizer Loop & Honest Audit</div>
-                            <div class="stepper-desc">Diagnoses failure categories, applies targeted surgical patches (max 3 loops), and explains residual edge cases.</div>
+                            <div class="stepper-title">Stages 6 & 7: Critic-Optimizer Loop & Audit</div>
+                            <div class="stepper-desc">Diagnoses failure categories, applies targeted surgical patches (max 3 loops), and packages verified product.</div>
                         </div>
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
 
 # =========================================================================
-# PAGE 2: AUDIT & SCORECARDS
+# PAGE 2: EVALUATION & AUDIT
 # =========================================================================
-elif st.session_state.nav_page == "📊 Audit & Scorecards":
+elif st.session_state.nav_page == "📊 Evaluation & Audit":
     st.markdown('<div class="hero-title">Quality & Verification Audit Reports</div>', unsafe_allow_html=True)
     st.markdown('<div class="hero-subtitle">Transparent empirical evidence. Inspect per-iteration scorecards, failure classifications, and honest residual explanations.</div>', unsafe_allow_html=True)
 
@@ -588,9 +591,9 @@ elif st.session_state.nav_page == "📊 Audit & Scorecards":
             st.json(req_json)
 
 # =========================================================================
-# PAGE 3: LIVE AGENT PLAYGROUND
+# PAGE 3: COPILOT PLAYGROUND
 # =========================================================================
-elif st.session_state.nav_page == "💬 Live Agent Playground":
+elif st.session_state.nav_page == "💬 Copilot Playground":
     st.markdown('<div class="hero-title">Generic Agent Playground</div>', unsafe_allow_html=True)
     st.markdown('<div class="hero-subtitle">Chat live with any declarative agent definition produced by ForgeAI. Watch live tool execution and document citations.</div>', unsafe_allow_html=True)
 
@@ -671,9 +674,9 @@ elif st.session_state.nav_page == "💬 Live Agent Playground":
             })
 
 # =========================================================================
-# PAGE 4: REGRESSION & EVALS
+# PAGE 4: REGRESSION TESTING
 # =========================================================================
-elif st.session_state.nav_page == "🔬 Regression & Evals":
+elif st.session_state.nav_page == "🔬 Regression Testing":
     st.markdown('<div class="hero-title">Regression Testing & Verification Suite</div>', unsafe_allow_html=True)
     st.markdown('<div class="hero-subtitle">When documents change or prompts are patched, re-run synthetic test sets to immediately detect regression breaks.</div>', unsafe_allow_html=True)
 
