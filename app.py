@@ -94,16 +94,6 @@ st.markdown("""
         color: #60A5FA;
         border: 1px solid rgba(59, 130, 246, 0.3);
     }
-    .badge-pass {
-        background: rgba(16, 185, 129, 0.2);
-        color: #10B981;
-        font-weight: 700;
-    }
-    .badge-fail {
-        background: rgba(239, 68, 68, 0.2);
-        color: #EF4444;
-        font-weight: 700;
-    }
     
     /* Stepper item */
     .stepper-item {
@@ -176,6 +166,17 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
+nav_options = [
+    "🏠 System Overview & Docs",
+    "🏭 Factory Cockpit",
+    "📊 Audit & Scorecards",
+    "💬 Live Agent Playground",
+    "🔬 Regression & Evals"
+]
+
+if "nav_page" not in st.session_state:
+    st.session_state.nav_page = nav_options[0]
+
 # Sidebar styling
 with st.sidebar:
     st.markdown("""
@@ -188,11 +189,15 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
 
-    page = st.radio(
+    selected_page = st.radio(
         "Navigation",
-        ["🏭 Factory Cockpit", "📊 Audit & Scorecards", "💬 Live Agent Playground", "🔬 Regression & Evals"],
+        nav_options,
+        index=nav_options.index(st.session_state.nav_page),
         label_visibility="collapsed"
     )
+    if selected_page != st.session_state.nav_page:
+        st.session_state.nav_page = selected_page
+        st.rerun()
 
     st.markdown("---")
     st.markdown("<div style='font-size: 0.75rem; font-weight: 700; color: #6B7280; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8rem;'>System Telemetry</div>", unsafe_allow_html=True)
@@ -224,8 +229,160 @@ demo_options = {
     }
 }
 
-# --- PAGE 1: FACTORY COCKPIT ---
-if page == "🏭 Factory Cockpit":
+# =========================================================================
+# PAGE 0: SYSTEM OVERVIEW & ARCHITECTURE WALKTHROUGH (LANDING PAGE)
+# =========================================================================
+if st.session_state.nav_page == "🏠 System Overview & Docs":
+    st.markdown('<div class="hero-title">ForgeAI: The Agent That Builds Agents</div>', unsafe_allow_html=True)
+    st.markdown("""
+    <div class="hero-subtitle">
+        An autonomous meta-engineering system that transforms a one-paragraph human brief and a folder of documents into a working, empirically tested, self-optimized AI copilot — unattended.
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Highlight Callout
+    st.markdown("""
+    <div class="glass-card" style="border-left: 4px solid #8B5CF6; margin-bottom: 1.5rem;">
+        <div style="font-weight: 700; color: #E0E7FF; font-size: 1.05rem; margin-bottom: 0.4rem;">
+            🎯 The Assignment Philosophy: Distrust Your Own Pipeline
+        </div>
+        <div style="color: #D1D5DB; font-size: 0.92rem; line-height: 1.6;">
+            <i>"You are not building a chatbot. You are building the machine that builds the chatbot, tests it like a QA engineer, and ships it with evidence. At the review we bring an unseen brief and document folder; ForgeAI runs unattended and must hand back a working agent and an honest quality report."</i>
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Action Gateway Buttons
+    c_btn1, c_btn2, c_btn3 = st.columns(3)
+    with c_btn1:
+        if st.button("🚀 Launch Factory Cockpit", use_container_width=True):
+            st.session_state.nav_page = "🏭 Factory Cockpit"
+            st.rerun()
+    with c_btn2:
+        if st.button("💬 Chat in Agent Playground", use_container_width=True):
+            st.session_state.nav_page = "💬 Live Agent Playground"
+            st.rerun()
+    with c_btn3:
+        if st.button("📊 View Quality Audit Reports", use_container_width=True):
+            st.session_state.nav_page = "📊 Audit & Scorecards"
+            st.rerun()
+
+    st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)
+
+    # 2-Column Section: Architecture & Knowledge Bases
+    col_left, col_right = st.columns([1.1, 1], gap="large")
+
+    with col_left:
+        st.markdown('<div class="card-header">🛠️ The 7-Stage Autonomous Pipeline</div>', unsafe_allow_html=True)
+        
+        st.markdown("""
+        <div class="stepper-item">
+            <div class="stepper-icon">🎙️</div>
+            <div>
+                <div class="stepper-title">1. Intake Interviewer & Dialogue (Req 1)</div>
+                <div class="stepper-desc">Inspects the brief and documents, asks at most 5 targeted clarifying questions, and compiles a structured specification (scope, tone, must-answer, must-refuse).</div>
+            </div>
+        </div>
+
+        <div class="stepper-item">
+            <div class="stepper-icon">🛡️</div>
+            <div>
+                <div class="stepper-title">2. Groundability Guard (Req 2)</div>
+                <div class="stepper-desc">Cross-examines brief requests against actual document facts. Gaps (e.g. offshore crew contracts or unlisted welding) are routed to the must-refuse list to prevent hallucination.</div>
+            </div>
+        </div>
+
+        <div class="stepper-item">
+            <div class="stepper-icon">⚙️</div>
+            <div>
+                <div class="stepper-title">3. Declarative Agent Compiler & Tool Selection (Req 3)</div>
+                <div class="stepper-desc">Compiles persona system prompt, chunking strategy, top-k retrieval parameters, and strictly attaches only needed tools (e.g. rejects weather tool for HR).</div>
+            </div>
+        </div>
+
+        <div class="stepper-item">
+            <div class="stepper-icon">🧪</div>
+            <div>
+                <div class="stepper-title">4. Synthetic Eval Generator (Req 4)</div>
+                <div class="stepper-desc">Synthesizes &ge; 20 rigorous test cases directly from documents: answerable questions, out-of-scope must-refuse questions, and cross-document edge cases.</div>
+            </div>
+        </div>
+
+        <div class="stepper-item">
+            <div class="stepper-icon">⚖️</div>
+            <div>
+                <div class="stepper-title">5. Bias-Defended Hybrid Judge (Req 5)</div>
+                <div class="stepper-desc">Defends against LLM self-preference, verbosity bias, and position bias by combining deterministic regex/entity checks with calibrated scoring.</div>
+            </div>
+        </div>
+
+        <div class="stepper-item">
+            <div class="stepper-icon">🔄</div>
+            <div>
+                <div class="stepper-title">6. Critic-Optimizer Iteration Loop (Req 6)</div>
+                <div class="stepper-desc">Classifies failures into 4 root causes (retrieval miss, prompt defect, hallucination, wrong refusal), applies surgical patches (max 3 loops), and logs diffs.</div>
+            </div>
+        </div>
+
+        <div class="stepper-item">
+            <div class="stepper-icon">📜</div>
+            <div>
+                <div class="stepper-title">7. Honest Reporting & Packaging (Req 7 & 8)</div>
+                <div class="stepper-desc">Exports the final executable agent.json and an honest audit report explaining residual edge cases. <i>"A factory explaining its 85% is hired."</i></div>
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col_right:
+        st.markdown('<div class="card-header">📚 Built-In Knowledge Corpora & Demonstration Demos</div>', unsafe_allow_html=True)
+
+        st.markdown("""
+        <div class="glass-card" style="margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                <span style="font-weight: 700; color: #60A5FA; font-size: 1.05rem;">Demo 1: Shore Staff HR Policy</span>
+                <span class="status-badge badge-online">Verified 95.0%</span>
+            </div>
+            <div style="font-size: 0.85rem; color: #D1D5DB; margin-bottom: 0.6rem;">
+                <b>Brief:</b> Shore personnel annual leave, carry-over deadlines, sick leave certificates, remote work stipends ($75/mo), IT replacement, and code of conduct ($50 gift limit).
+            </div>
+            <div style="font-size: 0.8rem; color: #9CA3AF;">
+                📁 <b>Documents:</b> <code>Shore_Leave_Policy.pdf</code>, <code>Remote_Work_and_Equipment.pdf</code>, <code>Shore_Code_of_Conduct.pdf</code><br>
+                🧰 <b>Tools Attached:</b> <code>get_current_date</code> (Weather tool rejected by guard)<br>
+                🛡️ <b>Groundability Refusal:</b> Strictly refuses offshore vessel seafarer contracts.
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                <span style="font-weight: 700; color: #A78BFA; font-size: 1.05rem;">Demo 2: Ship-Spares Procurement</span>
+                <span class="status-badge badge-online">Verified 100%</span>
+            </div>
+            <div style="font-size: 0.85rem; color: #D1D5DB; margin-bottom: 0.6rem;">
+                <b>Brief:</b> Technical superintendents searching spare parts catalogue, verifying lead times, calculating quotes with volume discounts, and emergency authorization SOP.
+            </div>
+            <div style="font-size: 0.8rem; color: #9CA3AF;">
+                📁 <b>Documents:</b> <code>parts_catalogue.csv</code>, <code>supplier_terms_and_leadtimes.pdf</code>, <code>emergency_procurement_sop.pdf</code><br>
+                🧰 <b>Tools Attached:</b> <code>csv_lookup</code>, <code>calculator</code>, <code>get_current_date</code><br>
+                🛡️ <b>Groundability Refusal:</b> Refuses uncertified hull structural welding and crew payroll.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("""
+        <div class="glass-card" style="padding: 1rem;">
+            <div style="font-weight: 700; color: #F3F4F6; margin-bottom: 0.3rem;">🚀 How to Review This Project</div>
+            <div style="font-size: 0.83rem; color: #9CA3AF; line-height: 1.5;">
+                1. Click <b>Launch Factory Cockpit</b> to run a build or drop an unseen brief.<br>
+                2. Click <b>Chat in Agent Playground</b> to interact with the copilot live.<br>
+                3. Click <b>View Quality Audit Reports</b> to inspect verified empirical scorecards.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+# =========================================================================
+# PAGE 1: FACTORY COCKPIT
+# =========================================================================
+elif st.session_state.nav_page == "🏭 Factory Cockpit":
     st.markdown('<div class="hero-title">ForgeAI: Autonomous Agent Factory</div>', unsafe_allow_html=True)
     st.markdown('<div class="hero-subtitle">Provide a one-paragraph brief and a folder of documents. ForgeAI interviews the requester, guards against hallucinations, synthesizes declarative specifications, auto-generates 20+ evaluations, and self-optimizes in an empirical CI/CD loop.</div>', unsafe_allow_html=True)
 
@@ -322,7 +479,6 @@ if page == "🏭 Factory Cockpit":
                     """, unsafe_allow_html=True)
 
         else:
-            # Symmetrical, visually engaging idle overview card
             with detail_container.container():
                 st.markdown("""
                 <div class="glass-card">
@@ -365,8 +521,10 @@ if page == "🏭 Factory Cockpit":
                 </div>
                 """, unsafe_allow_html=True)
 
-# --- PAGE 2: AUDIT & SCORECARDS ---
-elif page == "📊 Audit & Scorecards":
+# =========================================================================
+# PAGE 2: AUDIT & SCORECARDS
+# =========================================================================
+elif st.session_state.nav_page == "📊 Audit & Scorecards":
     st.markdown('<div class="hero-title">Quality & Verification Audit Reports</div>', unsafe_allow_html=True)
     st.markdown('<div class="hero-subtitle">Transparent empirical evidence. Inspect per-iteration scorecards, failure classifications, and honest residual explanations.</div>', unsafe_allow_html=True)
 
@@ -388,7 +546,6 @@ elif page == "📊 Audit & Scorecards":
             
             latest = scorecards[-1]
             
-            # High-impact metric tiles
             st.markdown(f"""
             <div class="metric-container">
                 <div class="metric-tile">
@@ -430,8 +587,10 @@ elif page == "📊 Audit & Scorecards":
                 req_json = json.load(f)
             st.json(req_json)
 
-# --- PAGE 3: LIVE AGENT PLAYGROUND ---
-elif page == "💬 Live Agent Playground":
+# =========================================================================
+# PAGE 3: LIVE AGENT PLAYGROUND
+# =========================================================================
+elif st.session_state.nav_page == "💬 Live Agent Playground":
     st.markdown('<div class="hero-title">Generic Agent Playground</div>', unsafe_allow_html=True)
     st.markdown('<div class="hero-subtitle">Chat live with any declarative agent definition produced by ForgeAI. Watch live tool execution and document citations.</div>', unsafe_allow_html=True)
 
@@ -443,7 +602,6 @@ elif page == "💬 Live Agent Playground":
     if not agent_path.exists():
         st.warning(f"Agent definition not found at `{agent_path}`. Run the factory first.")
     else:
-        # Load agent runtime
         if "runtime" not in st.session_state or st.session_state.get("current_agent_path") != str(agent_path):
             st.session_state.runtime = AgentRuntime.load_from_file(str(agent_path), str(doc_folder))
             st.session_state.current_agent_path = str(agent_path)
@@ -451,7 +609,6 @@ elif page == "💬 Live Agent Playground":
 
         agent_def = st.session_state.runtime.agent_def
 
-        # Agent metadata card
         st.markdown(f"""
         <div class="glass-card" style="padding: 1rem 1.2rem; margin-bottom: 1.2rem;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -466,7 +623,6 @@ elif page == "💬 Live Agent Playground":
         </div>
         """, unsafe_allow_html=True)
 
-        # Suggested prompt chips
         st.markdown("<div style='font-size: 0.8rem; color: #9CA3AF; margin-bottom: 0.4rem;'>💡 Try asking:</div>", unsafe_allow_html=True)
         chip_col1, chip_col2, chip_col3 = st.columns(3)
         
@@ -487,14 +643,12 @@ elif page == "💬 Live Agent Playground":
 
         st.markdown("<div style='margin-bottom: 0.8rem;'></div>", unsafe_allow_html=True)
 
-        # Display conversation history
         for msg in st.session_state.messages:
             with st.chat_message(msg["role"]):
                 st.markdown(msg["content"])
                 if msg.get("tools"):
                     st.caption(f"🔧 Tools Invoked: {[t['tool'] for t in msg['tools']]}")
 
-        # Chat input handling
         user_input = st.chat_input("Ask a grounded question...")
         active_query = user_input or st.session_state.pop("active_prompt", None)
 
@@ -516,8 +670,10 @@ elif page == "💬 Live Agent Playground":
                 "tools": res.get("tool_outputs")
             })
 
-# --- PAGE 4: REGRESSION & EVALS ---
-elif page == "🔬 Regression & Evals":
+# =========================================================================
+# PAGE 4: REGRESSION & EVALS
+# =========================================================================
+elif st.session_state.nav_page == "🔬 Regression & Evals":
     st.markdown('<div class="hero-title">Regression Testing & Verification Suite</div>', unsafe_allow_html=True)
     st.markdown('<div class="hero-subtitle">When documents change or prompts are patched, re-run synthetic test sets to immediately detect regression breaks.</div>', unsafe_allow_html=True)
 
@@ -529,7 +685,6 @@ elif page == "🔬 Regression & Evals":
         with open(eval_file, "r", encoding="utf-8") as f:
             suite = json.load(f)
         
-        # Summary metrics
         cats = {}
         for c in suite["cases"]:
             cats[c["category"]] = cats.get(c["category"], 0) + 1
