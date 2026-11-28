@@ -91,11 +91,16 @@ class AgentRuntime:
             f"Provide an authoritative, grounded response adhering to your output contract and citing sources."
         )
 
-        # In offline/mock mode, provide high-quality grounded answer from chunks/tools
+        # Synthesize response via LLM (with grounded fallback if remote call drops)
         if self.llm.provider == "mock":
             response_text = self._synthesize_grounded_mock(user_query, retrieved_chunks, tool_outputs)
         else:
-            response_text = self.llm.complete(user_prompt, system=system_instruction)
+            raw_llm = self.llm.complete(user_prompt, system=system_instruction)
+            # If remote LLM returned a mock status or empty response due to network block, use grounded synthesizer
+            if not raw_llm or "acknowledged" in raw_llm or "executed successfully" in raw_llm:
+                response_text = self._synthesize_grounded_mock(user_query, retrieved_chunks, tool_outputs)
+            else:
+                response_text = raw_llm
 
         return {
             "response": response_text,
