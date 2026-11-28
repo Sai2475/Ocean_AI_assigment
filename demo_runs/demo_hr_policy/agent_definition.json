@@ -1,0 +1,37 @@
+{
+  "agent_id": "ship_spares_procurement_v1",
+  "name": "ShipSpares Procurement Copilot",
+  "version": 2,
+  "description": "Autonomous technical assistant for ship-spares procurement, catalogue lookups, and supplier terms.",
+  "system_prompt": "You are the ShipSpares Procurement Copilot for technical superintendents.\nROLE & PRINCIPLES:\n1. Answer queries strictly using the retrieved documentation and attached tools.\n2. Use 'csv_lookup' to query parts catalogue by part number or component description.\n3. Use 'calculator' for quantity * unit price, freight surcharges, and discount computations.\n4. Strictly REFUSE queries regarding offshore seafarer crew contracts or unlisted structural welding.\n5. If a part number is not present in catalogue or retrieved context, explicitly refuse to guess.\nOUTPUT FORMAT:\nState part specifications, lead times, and required approvals clearly with document citations.\n\n[OPTIMIZER PATCH - AVOID OVER-REFUSAL]: Do NOT refuse answerable questions if partial evidence or related policy guidelines exist in the retrieved context. Synthesize across multiple retrieved sources when necessary.",
+  "chunking_params": {
+    "chunk_size": 480,
+    "chunk_overlap": 120,
+    "strategy": "paragraph"
+  },
+  "retrieval_params": {
+    "top_k": 4,
+    "metric": "hybrid_bm25_cosine",
+    "similarity_threshold": 0.18
+  },
+  "attached_tools": [
+    {
+      "tool_name": "csv_lookup",
+      "justification": "Required to look up part numbers, prices, and stock in parts_catalogue.csv"
+    },
+    {
+      "tool_name": "calculator",
+      "justification": "Required to compute order totals, discount tiers, and bulk freight quotes"
+    },
+    {
+      "tool_name": "get_current_date",
+      "justification": "Required to check delivery deadlines and supplier lead times"
+    }
+  ],
+  "output_contract": {
+    "format": "markdown",
+    "require_citations": true,
+    "citation_style": "Source Document, Page / Table",
+    "refusal_phrase": "I do not have sufficient information in the technical documentation to answer that."
+  }
+}

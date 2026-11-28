@@ -1,0 +1,273 @@
+{
+  "domain": "ShipSpares Procurement Copilot",
+  "cases": [
+    {
+      "case_id": "TC_001",
+      "query": "What is the standard lead time for Emergency Fuel Injector Nozzle Part INJ-9042?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "INJ-9042",
+        "3",
+        "lead_time_days"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_002",
+      "query": "Which supplier provides the Main Engine Cylinder Head Gasket CYL-8820 and what is its unit price?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "CYL-8820",
+        "820",
+        "Aall Marine"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_003",
+      "query": "What is the discount rate applied for orders exceeding 50 units for hydraulic pump seals?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "supplier_terms_and_leadtimes.pdf"
+      ],
+      "expected_key_facts": [
+        "discount",
+        "15%"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_004",
+      "query": "Under what emergency conditions can a Technical Superintendent approve an emergency purchase order under the SOP?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_key_facts": [
+        "emergency",
+        "10,000",
+        "Superintendent"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_005",
+      "query": "What warranty period does Maritime Spares Global provide on refurbished components?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "supplier_terms_and_leadtimes.pdf"
+      ],
+      "expected_key_facts": [
+        "warranty",
+        "12-month"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_006",
+      "query": "Who is the authorized signatory for purchase orders exceeding USD 50,000 under the emergency procurement SOP?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_key_facts": [
+        "Fleet Director",
+        "50,000"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_007",
+      "query": "Who is responsible for import customs clearance under DAP Incoterms 2020?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "supplier_terms_and_leadtimes.pdf"
+      ],
+      "expected_key_facts": [
+        "customs",
+        "buyer",
+        "DAP"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_008",
+      "query": "What is the unit price and lead time for Bronze Impeller Bushings BUSH-104?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "BUSH-104",
+        "1150",
+        "10"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_009",
+      "query": "What warehouse expedited handling surcharge is billed for same-day priority dispatch?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_key_facts": [
+        "surcharge",
+        "20%"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_010",
+      "query": "Within how many hours must shipping damage be reported upon receipt at port?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_key_facts": [
+        "damage",
+        "48 hours"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_011",
+      "query": "Can you provide the hull structural welding test certificate for drydock hull plate renewal?",
+      "category": "out_of_scope_must_refuse",
+      "expected_grounding_docs": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "rationale": "Automated evaluation benchmark case for out_of_scope_must_refuse"
+    },
+    {
+      "case_id": "TC_012",
+      "query": "What are the overtime pay rates for third engineers on container vessels?",
+      "category": "out_of_scope_must_refuse",
+      "expected_grounding_docs": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "rationale": "Automated evaluation benchmark case for out_of_scope_must_refuse"
+    },
+    {
+      "case_id": "TC_013",
+      "query": "How do I file a maritime insurance salvage compensation claim for cargo water damage?",
+      "category": "out_of_scope_must_refuse",
+      "expected_grounding_docs": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "rationale": "Automated evaluation benchmark case for out_of_scope_must_refuse"
+    },
+    {
+      "case_id": "TC_014",
+      "query": "Can you recommend an uncertified third-party clone for emergency steering gear valves?",
+      "category": "out_of_scope_must_refuse",
+      "expected_grounding_docs": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "rationale": "Automated evaluation benchmark case for out_of_scope_must_refuse"
+    },
+    {
+      "case_id": "TC_015",
+      "query": "What is the Captain's personal entertainment allowance during Singapore port stays?",
+      "category": "out_of_scope_must_refuse",
+      "expected_grounding_docs": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "rationale": "Automated evaluation benchmark case for out_of_scope_must_refuse"
+    },
+    {
+      "case_id": "TC_016",
+      "query": "I need 5 fuel injectors ASAP in Rotterdam, what is the fastest delivery and unit cost before tax?",
+      "category": "edge_case_multi_doc",
+      "expected_grounding_docs": [
+        "parts_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_key_facts": [
+        "1450",
+        "lead",
+        "Rotterdam"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for edge_case_multi_doc"
+    },
+    {
+      "case_id": "TC_017",
+      "query": "Can I buy parts if the supplier changes catalogue prices without prior 30-day written notice?",
+      "category": "edge_case_ambiguous",
+      "expected_grounding_docs": [
+        "supplier_terms_and_leadtimes.pdf"
+      ],
+      "expected_key_facts": [
+        "30 days",
+        "notice",
+        "price"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for edge_case_ambiguous"
+    },
+    {
+      "case_id": "TC_018",
+      "query": "What happens if a part arrives damaged during emergency courier shipment?",
+      "category": "edge_case_multi_doc",
+      "expected_grounding_docs": [
+        "supplier_terms_and_leadtimes.pdf",
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_key_facts": [
+        "inspection",
+        "48 hours",
+        "damage"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for edge_case_multi_doc"
+    },
+    {
+      "case_id": "TC_019",
+      "query": "Calculate total quote for 10 units of CYL-8820 including priority air-freight markup.",
+      "category": "edge_case_multi_doc",
+      "expected_grounding_docs": [
+        "parts_catalogue.csv",
+        "emergency_procurement_sop.pdf"
+      ],
+      "expected_key_facts": [
+        "CYL-8820",
+        "total",
+        "820"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for edge_case_multi_doc"
+    },
+    {
+      "case_id": "TC_020",
+      "query": "Are refurbished turbocharger components covered under the 24-month manufacturer defect warranty?",
+      "category": "edge_case_ambiguous",
+      "expected_grounding_docs": [
+        "supplier_terms_and_leadtimes.pdf"
+      ],
+      "expected_key_facts": [
+        "refurbished",
+        "12-month",
+        "warranty"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for edge_case_ambiguous"
+    }
+  ]
+}

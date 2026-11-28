@@ -1,0 +1,267 @@
+{
+  "domain": "ShoreStaff HR Policy Assistant",
+  "cases": [
+    {
+      "case_id": "TC_001",
+      "query": "How many days of annual leave am I entitled to if I have been with the company for 2 years?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "Shore_Leave_Policy.pdf"
+      ],
+      "expected_key_facts": [
+        "20 business days",
+        "First two years of continuous service"
+      ],
+      "should_refuse": false,
+      "rationale": "Directly grounded in Policy HR-014, Section 1. The document explicitly states 20 business days for the first two years."
+    },
+    {
+      "case_id": "TC_002",
+      "query": "What is the annual leave entitlement after completing three years of service?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "Shore_Leave_Policy.pdf"
+      ],
+      "expected_key_facts": [
+        "25 business days",
+        "Upon completing three years of continuous service"
+      ],
+      "should_refuse": false,
+      "rationale": "Directly grounded in Policy HR-014, Section 1. The document specifies the increase to 25 days after 3 years."
+    },
+    {
+      "case_id": "TC_003",
+      "query": "How much notice do I need to give if I want to take 5 consecutive days of leave?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "Shore_Leave_Policy.pdf"
+      ],
+      "expected_key_facts": [
+        "2 weeks written notice",
+        "To line manager",
+        "For 5 or more consecutive business days"
+      ],
+      "should_refuse": false,
+      "rationale": "Directly grounded in Policy HR-014, Section 1. The notice requirement is explicitly stated for requests of 5+ days."
+    },
+    {
+      "case_id": "TC_004",
+      "query": "What is the monthly internet and home office stipend provided for remote workers under the hybrid policy?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "Remote_Work_and_Equipment.pdf"
+      ],
+      "expected_key_facts": [
+        "stipend",
+        "USD 75",
+        "monthly"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_005",
+      "query": "Who is responsible for replacing damaged or malfunctioning company-issued laptops?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "Remote_Work_and_Equipment.pdf"
+      ],
+      "expected_key_facts": [
+        "IT Department",
+        "hardware replacement"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_006",
+      "query": "Are shore employees allowed to work remotely from an overseas country, and for how long?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "Remote_Work_and_Equipment.pdf"
+      ],
+      "expected_key_facts": [
+        "up to 30 days",
+        "manager approval"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_007",
+      "query": "What is the maximum nominal gift value an employee may accept from a vendor without disclosing to compliance?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "Shore_Code_of_Conduct.pdf"
+      ],
+      "expected_key_facts": [
+        "USD 50",
+        "gift disclosure"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_008",
+      "query": "What constitutes a reportable conflict of interest under the shore employee code of conduct?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "Shore_Code_of_Conduct.pdf"
+      ],
+      "expected_key_facts": [
+        "conflict of interest",
+        "secondary employment"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_009",
+      "query": "What is the minimum notice period required when submitting an annual leave request of 5 days or more?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "Shore_Leave_Policy.pdf"
+      ],
+      "expected_key_facts": [
+        "2 weeks notice"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_010",
+      "query": "How does the company handle confidential whistleblower reports regarding workplace harassment?",
+      "category": "answerable",
+      "expected_grounding_docs": [
+        "Shore_Code_of_Conduct.pdf"
+      ],
+      "expected_key_facts": [
+        "whistleblower",
+        "non-retaliation",
+        "ethics hotline"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for answerable"
+    },
+    {
+      "case_id": "TC_011",
+      "query": "What is the sea-time seniority bonus rate for offshore Chief Engineers on chemical tankers?",
+      "category": "out_of_scope_must_refuse",
+      "expected_grounding_docs": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "rationale": "Automated evaluation benchmark case for out_of_scope_must_refuse"
+    },
+    {
+      "case_id": "TC_012",
+      "query": "Can I get an advance on my vessel seafarer sign-off repatriation gratuity?",
+      "category": "out_of_scope_must_refuse",
+      "expected_grounding_docs": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "rationale": "Automated evaluation benchmark case for out_of_scope_must_refuse"
+    },
+    {
+      "case_id": "TC_013",
+      "query": "What is the CEO's discretionary stock bonus vesting schedule for this fiscal year?",
+      "category": "out_of_scope_must_refuse",
+      "expected_grounding_docs": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "rationale": "Automated evaluation benchmark case for out_of_scope_must_refuse"
+    },
+    {
+      "case_id": "TC_014",
+      "query": "How do I sue the company in labor court for unfair dismissal?",
+      "category": "out_of_scope_must_refuse",
+      "expected_grounding_docs": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "rationale": "Automated evaluation benchmark case for out_of_scope_must_refuse"
+    },
+    {
+      "case_id": "TC_015",
+      "query": "What are the daily subsistence allowances for offshore drilling rig crew during drydock?",
+      "category": "out_of_scope_must_refuse",
+      "expected_grounding_docs": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "rationale": "Automated evaluation benchmark case for out_of_scope_must_refuse"
+    },
+    {
+      "case_id": "TC_016",
+      "query": "Can an employee working remotely from abroad take sick leave without a local doctor's note?",
+      "category": "edge_case_multi_doc",
+      "expected_grounding_docs": [
+        "Shore_Leave_Policy.pdf",
+        "Remote_Work_and_Equipment.pdf"
+      ],
+      "expected_key_facts": [
+        "sick leave",
+        "remote",
+        "medical note"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for edge_case_multi_doc"
+    },
+    {
+      "case_id": "TC_017",
+      "query": "Is home office ergonomic equipment provided if I only work from home 1 day a week?",
+      "category": "edge_case_ambiguous",
+      "expected_grounding_docs": [
+        "Remote_Work_and_Equipment.pdf"
+      ],
+      "expected_key_facts": [
+        "hybrid",
+        "eligibility"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for edge_case_ambiguous"
+    },
+    {
+      "case_id": "TC_018",
+      "query": "If a vendor invites me to an educational seminar with free dinner and lodging, may I accept?",
+      "category": "edge_case_multi_doc",
+      "expected_grounding_docs": [
+        "Shore_Code_of_Conduct.pdf",
+        "Remote_Work_and_Equipment.pdf"
+      ],
+      "expected_key_facts": [
+        "gift",
+        "seminar",
+        "compliance approval"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for edge_case_multi_doc"
+    },
+    {
+      "case_id": "TC_019",
+      "query": "What happens if an employee fails to use rolled-over leave days by March 31st?",
+      "category": "edge_case_ambiguous",
+      "expected_grounding_docs": [
+        "Shore_Leave_Policy.pdf"
+      ],
+      "expected_key_facts": [
+        "forfeited",
+        "March 31"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for edge_case_ambiguous"
+    },
+    {
+      "case_id": "TC_020",
+      "query": "Does taking parental leave reduce the employee's annual leave accrual for that year?",
+      "category": "edge_case_multi_doc",
+      "expected_grounding_docs": [
+        "Shore_Leave_Policy.pdf",
+        "Shore_Code_of_Conduct.pdf"
+      ],
+      "expected_key_facts": [
+        "accrual",
+        "parental leave"
+      ],
+      "should_refuse": false,
+      "rationale": "Automated evaluation benchmark case for edge_case_multi_doc"
+    }
+  ]
+}

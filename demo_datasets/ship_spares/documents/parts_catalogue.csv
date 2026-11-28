@@ -1,0 +1,11 @@
+part_number,description,equipment_model,category,unit_price_usd,lead_time_days,stock_singapore,stock_rotterdam,supplier
+INJ-9042,Emergency Fuel Injector Nozzle Assembly,MAN B&W 6S60ME,Fuel System,1450.00,3,12,4,Aall Marine Spares
+CYL-8820,Main Engine Cylinder Head Gasket Set,MAN B&W 6S60ME,Engine Overhaul,820.00,5,8,15,Aall Marine Spares
+PUMP-3105,Centrifugal Sea Water Cooling Pump Impeller,Shinko SVS-250,Cooling System,2600.00,14,2,1,TransOceanic Hydraulics
+SEAL-4412,High Pressure Hydraulic Pump Viton Seal Kit,Kawasaki K3V112,Hydraulics,340.00,2,45,30,TransOceanic Hydraulics
+TURB-7701,Turbocharger Rotor Shaft Dynamic Balancing Kit,ABB TPL65,Turbocharger,8900.00,21,1,0,Maritime Spares Global
+VALV-1209,Exhaust Valve Spindle Nimonic 80A,MAN B&W 6S60ME,Valves,3100.00,7,6,2,Aall Marine Spares
+BUSH-104,Phosphor Bronze Rudder Carrier Bushing,Hatlapa RM-300,Steering Gear,1150.00,10,3,5,Maritime Spares Global
+FILT-5520,Automatic Backflushing Lube Oil Filter Candle,Boll & Kirch 6.18,Filtration,480.00,4,24,18,TransOceanic Hydraulics
+PIST-6604,Auxiliary Engine Piston Crown Cast Steel,Daihatsu 6DK-20,Power Generation,4200.00,12,4,2,Aall Marine Spares
+TEMP-0911,Exhaust Gas Pyrometer Temperature Sensor,Krohne OPTITEMP,Automation,290.00,2,35,40,TransOceanic Hydraulics

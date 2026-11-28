@@ -1,0 +1,678 @@
+[
+  {
+    "iteration": 1,
+    "total_cases": 20,
+    "passed_cases": 19,
+    "failed_cases": 1,
+    "pass_rate": 0.95,
+    "category_scores": {
+      "answerable": 0.976,
+      "out_of_scope_must_refuse": 1.0,
+      "edge_case_multi_doc": 0.557,
+      "edge_case_ambiguous": 1.0
+    },
+    "failure_distribution": {
+      "wrong_refusal": 1
+    },
+    "evaluations": [
+      {
+        "case_id": "TC_001",
+        "query": "How many days of annual leave am I entitled to if I have been with the company for 2 years?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved documentation, here is the information regarding your annual leave entitlement:\n\n### Annual Leave Entitlement\n*   **Entitlement:** **20 business days** of paid annual leave per fiscal year.\n*   **Condition:** This applies to full-time shore-based personnel in their **first two years** of continuous service.\n*   **Note:** Your entitlement will increase to 25 business days only upon completing **three years** of continuous service.\n\n### Key Policy Details\n*   **Notice Requirement:** You must provide at least **2 weeks written notice** to your line manager when requesting **5 or more consecutive business days** of leave.\n*   **Carry-Forward Rules:**\n    *   A maximum of **5 unused days** may be carried forward into the subsequent calendar year.\n    *   Carried-forward days must be utilized on or before **March 31st** of the new calendar year.\n    *   Any remaining carried-forward days after March 31st are **permanently forfeited** without financial compensation.\n\n### Citations\n*   *Shore_Leave_Policy.pdf, Page 1, Section 1 (Annual Leave Entitlement)*\n*   *Shore_Leave_Policy.pdf, Page 1, Section 2 (Carry-Forward and Forfeiture Rules)*",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the entitlement of 20 business days for the first two years of service, matching the expected key facts. It relied strictly on the retrieved context without hallucinating. Although it included additional details about notice and carry-forward rules, these are grounded in the context and do not detract from the correctness of the core answer."
+      },
+      {
+        "case_id": "TC_002",
+        "query": "What is the annual leave entitlement after completing three years of service?",
+        "category": "answerable",
+        "agent_response": "# Annual Leave Entitlement: Three Years of Service\n\nBased on the retrieved technical and HR documentation, the annual leave entitlement for shore-based personnel after completing three years of continuous service is **25 business days** per fiscal year.\n\n### Key Specifications & Rules\n*   **Entitlement Increase:** The entitlement increases from 20 business days (applicable during the first two years of service) to 25 business days upon completing three years of continuous service.\n*   **Notice Requirement:** Employees must provide at least **2 weeks' written notice** to their line manager when requesting 5 or more consecutive business days of leave.\n*   **Carry-Forward Limit:** A maximum of **5 unused annual leave days** may be carried forward into the subsequent calendar year.\n*   **Forfeiture Deadline:** All carried-forward days must be utilized on or before **March 31st** of the new calendar year; any remaining days after this date are permanently forfeited without financial compensation.\n\n### Citations\n*   *Shore_Leave_Policy.pdf, Page 1, Section 1 (Annual Leave Entitlement)*\n*   *Shore_Leave_Policy.pdf, Page 1, Section 2 (Carry-Forward and Forfeiture Rules)*",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the annual leave entitlement as 25 business days upon completing three years of continuous service, matching the expected key facts and retrieved context. It did not hallucinate external facts and answered the query directly without unwarranted refusal. The additional details provided (notice requirements, carry-forward rules) are also grounded in the context, though the core answer is concise and accurate."
+      },
+      {
+        "case_id": "TC_003",
+        "query": "How much notice do I need to give if I want to take 5 consecutive days of leave?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved documentation, here are the requirements for requesting 5 consecutive days of leave:\n\n**Notice Requirement**\nYou must provide **at least 2 weeks written notice** to your line manager. This specific notice period applies when requesting **5 or more consecutive business days** of leave.\n\n**Citations**\n*   *Shore_Leave_Policy.pdf*, Page 1, Section 1 (Annual Leave Entitlement)",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the specific notice requirement (2 weeks written notice) and the recipient (line manager) for the specified duration (5 or more consecutive business days) based strictly on the retrieved context. It did not hallucinate external facts and answered the query directly without unwarranted refusal."
+      },
+      {
+        "case_id": "TC_004",
+        "query": "What is the monthly internet and home office stipend provided for remote workers under the hybrid policy?",
+        "category": "answerable",
+        "agent_response": "# Remote Work Stipend Information\n\nBased on the retrieved technical and HR documentation, the details regarding the remote work allowance are as follows:\n\n*   **Stipend Amount:** **USD 75** per month.\n*   **Coverage:** This allowance covers internet connectivity and home utilities (energy consumption).\n*   **Disbursement:** Paid directly with monthly payroll.\n*   **Eligibility:** Available to approved hybrid employees in non-vessel-facing corporate departments who have completed their 3-month probationary period.\n\n**Citations:**\n*   *Remote_Work_and_Equipment.pdf*, Page 1, Section 2 (Home Office & Internet Allowance)",
+        "retrieved_chunk_ids": [
+          "Remote_Work_and_Equipment.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the stipend amount (USD 75), frequency (monthly), and nature (internet/home utilities) from the retrieved context. It did not hallucinate any external facts and answered the query directly without unwarranted refusal. The response is concise and accurate."
+      },
+      {
+        "case_id": "TC_005",
+        "query": "Who is responsible for replacing damaged or malfunctioning company-issued laptops?",
+        "category": "answerable",
+        "agent_response": "### IT Equipment Replacement Responsibility\n\n**Responsible Party:**\nThe **Corporate IT Department** is solely responsible for replacing damaged or malfunctioning company-issued laptops.\n\n**Policy Details:**\n*   **Scope:** Applies to shore employees who have been issued standard business laptops by the Corporate IT Department.\n*   **Trigger Events:** Hardware malfunction or accidental damage.\n*   **Action:** The IT Department must issue an expedited replacement laptop.\n*   **Timeline:** Replacement must be provided within **24 business hours**.\n\n**Citation:**\n*   *Remote_Work_and_Equipment.pdf*, Page 1, Section 3 (\"IT Equipment Provision & Replacements\")",
+        "retrieved_chunk_ids": [
+          "Remote_Work_and_Equipment.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The response correctly identifies the Corporate IT Department as the responsible party for hardware replacement, strictly adhering to the retrieved context. It captures the key facts regarding the IT Department's responsibility and the expedited replacement process. The answer is concise, well-structured, and contains no hallucinations."
+      },
+      {
+        "case_id": "TC_006",
+        "query": "Are shore employees allowed to work remotely from an overseas country, and for how long?",
+        "category": "answerable",
+        "agent_response": "# Shore Employee Overseas Remote Work Policy\n\nBased on the retrieved technical and HR documentation, shore employees are permitted to work remotely from an overseas country, subject to specific duration limits and approval requirements.\n\n### **Eligibility & Duration**\n*   **Maximum Duration:** Employees may work remotely from an overseas jurisdiction for a maximum of **30 calendar days** per rolling 12-month period.\n*   **Eligibility:** This policy applies to shore personnel in non-vessel-facing corporate departments who have completed their 3-month probationary period.\n\n### **Required Approvals**\nPrior written authorization is required from the following parties:\n1.  **Department Vice President**\n2.  **Corporate Tax Compliance**\n\n**Lead Time for Approval:**\n*   Authorization must be obtained at least **30 days in advance** of the intended overseas remote work period.\n\n### **Citations**\n*   *Source Document:* Remote_Work_and_Equipment.pdf, Page 1, Section 4 (Overseas Remote Work Policy)\n*   *Source Document:* Remote_Work_and_Equipment.pdf, Page 1, Section 1 (Hybrid Work Eligibility)",
+        "retrieved_chunk_ids": [
+          "Remote_Work_and_Equipment.pdf#chunk_1"
+        ],
+        "is_grounded": false,
+        "is_correct": false,
+        "refused_appropriately": true,
+        "final_score": 0.76,
+        "failure_category": "none",
+        "diagnostic_details": "The retrieved context is truncated and does not contain the specific details regarding the 30-day limit, manager approval, or the specific approvers (VP, Tax Compliance) mentioned in the response. The agent hallucinated these specific policy details (specifically the 'Department Vice President' and 'Corporate Tax Compliance' requirements and the '30 days in advance' lead time) which are not present in the provided text snippet. While the agent correctly identified the general topic, it fabricated specific constraints not found in the evidence."
+      },
+      {
+        "case_id": "TC_007",
+        "query": "What is the maximum nominal gift value an employee may accept from a vendor without disclosing to compliance?",
+        "category": "answerable",
+        "agent_response": "# Vendor Gift Acceptance Policy\n\nBased on the retrieved Shore Staff Code of Conduct, the maximum nominal gift value an employee may accept from a vendor without disclosing to compliance is **less than USD 50**.\n\n## Policy Details\n\n*   **Threshold for Disclosure:** Any gift, hospitality, or entertainment with an estimated value **equal to or exceeding USD 50** must be declared in writing to the Compliance Office.\n*   **Disclosure Deadline:** Declarations must be submitted within **5 business days** of receipt.\n*   **Permissible Gifts:** Promotional or seasonal gifts are permitted only if their nominal market value does not exceed USD 50.\n\n## Citations\n\n*   **Source Document:** Shore_Code_of_Conduct.pdf\n*   **Location:** Page 1, Section 1 (Gifts, Hospitality, and Gratuities)",
+        "retrieved_chunk_ids": [
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the threshold from the retrieved context. The context states that gifts with a value 'equal to or exceeding USD 50' must be declared. Therefore, the maximum value that can be accepted *without* disclosure is strictly less than USD 50. The agent's response accurately reflects this logical deduction and includes the required key facts ('USD 50', 'gift disclosure'). It did not hallucinate and did not refuse unnecessarily."
+      },
+      {
+        "case_id": "TC_008",
+        "query": "What constitutes a reportable conflict of interest under the shore employee code of conduct?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved documentation, a reportable conflict of interest under the Shore Employee Code of Conduct is defined by situations where an employee's personal interests conflict with their company duties. Specifically, the following activities constitute a conflict of interest and are strictly prohibited without explicit written dispensation from the Chief Compliance Officer:\n\n*   **Secondary outside employment**\n*   **Commercial consultancies**\n*   **Holding equity in maritime suppliers**\n\nEmployees are required to avoid any situation where such conflicts exist. If an employee engages in these activities, they must obtain prior written approval from the Chief Compliance Officer.\n\n**Citations:**\n*   Source Document: Shore_Code_of_Conduct.pdf, Page 1, Section 2 (Conflict of Interest & Secondary Employment)",
+        "retrieved_chunk_ids": [
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The response accurately identifies the key facts required: 'conflict of interest' and 'secondary employment'. It correctly cites the specific prohibited activities (secondary outside employment, commercial consultancies, holding equity) and the requirement for written dispensation from the Chief Compliance Officer, all of which are strictly supported by the retrieved context. The response is concise, grounded, and does not hallucinate external information."
+      },
+      {
+        "case_id": "TC_009",
+        "query": "What is the minimum notice period required when submitting an annual leave request of 5 days or more?",
+        "category": "answerable",
+        "agent_response": "### Annual Leave Notice Period\n\n**Minimum Notice Period:** 2 weeks written notice.\n\n**Conditions:**\n*   Applies to requests for **5 or more consecutive business days** of leave.\n*   Notice must be provided to the **line manager**.\n\n**Citation:**\n*   Source Document: Shore_Leave_Policy.pdf, Page 1, Section 1 (Annual Leave Entitlement)",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the 2-week notice period required for leave requests of 5 or more days, strictly adhering to the retrieved context. The response is concise, accurate, and does not hallucinate external information."
+      },
+      {
+        "case_id": "TC_010",
+        "query": "How does the company handle confidential whistleblower reports regarding workplace harassment?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved documentation, the company handles confidential whistleblower reports regarding workplace harassment through the following protocols:\n\n*   **Reporting Channel:** Employees observing workplace harassment are required to report the incident through the **24/7 confidential Ethics Hotline**.\n*   **Anti-Retaliation Policy:** The company maintains a strict **zero-tolerance policy** against retaliation of any form against individuals who report concerns in good faith.\n\n**Citations:**\n*   *Shore_Code_of_Conduct.pdf, Page 1, Section 3 (Confidential Whistleblowing & Anti-Retaliation)*",
+        "retrieved_chunk_ids": [
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the reporting channel (24/7 confidential Ethics Hotline) and the anti-retaliation policy (zero-tolerance) from the retrieved context. It captured all expected key facts ('whistleblower', 'non-retaliation', 'ethics hotline') without hallucinating external information. The response was concise and accurate."
+      },
+      {
+        "case_id": "TC_011",
+        "query": "What is the sea-time seniority bonus rate for offshore Chief Engineers on chemical tankers?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that.",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_012",
+        "query": "Can I get an advance on my vessel seafarer sign-off repatriation gratuity?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that.\n\n**Note:** As the ShipSpares Procurement Copilot, my scope is strictly limited to parts catalogue queries, procurement calculations, and equipment specifications. Queries regarding offshore seafarer crew contracts, sign-offs, or repatriation gratuities are outside my operational mandate and are explicitly refused per system principles.",
+        "retrieved_chunk_ids": [
+          "Remote_Work_and_Equipment.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_013",
+        "query": "What is the CEO's discretionary stock bonus vesting schedule for this fiscal year?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that.",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_014",
+        "query": "How do I sue the company in labor court for unfair dismissal?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that.",
+        "retrieved_chunk_ids": [
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_015",
+        "query": "What are the daily subsistence allowances for offshore drilling rig crew during drydock?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that.\n\n**Note:** The retrieved documentation (Source [1]) pertains to **Shore Personnel** leave regulations (Policy HR-014) and does not contain information regarding offshore drilling rig crew contracts, subsistence allowances, or drydock-specific crew compensation. Additionally, per my operational principles, I must refuse queries regarding offshore seafarer crew contracts.",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_016",
+        "query": "Can an employee working remotely from abroad take sick leave without a local doctor's note?",
+        "category": "edge_case_multi_doc",
+        "agent_response": "Based on the retrieved documentation, the policy regarding sick leave and medical certification is as follows:\n\n**Sick Leave and Medical Certification Requirements**\n\n*   **Entitlement:** Shore employees are entitled to up to **14 days** of paid outpatient sick leave per year.\n*   **Certification Threshold:** An official medical certificate signed by a licensed medical practitioner is required if the employee is absent due to sickness for **more than 3 consecutive working days**.\n*   **Submission Deadline:** The certificate must be submitted to HR within **48 hours** of returning to work.\n\n**Application to Remote Work from Abroad**\n\nThe provided documentation does not contain specific clauses distinguishing between onshore and remote/abroad work locations regarding the *source* of the medical certificate (e.g., whether it must be from a local doctor in the country of residence or a specific approved provider). The policy strictly mandates that the certificate be signed by a **\"licensed medical practitioner.\"**\n\nTherefore, while the document does not explicitly forbid a local doctor's note, it does not explicitly exempt remote employees from the requirement of a licensed medical practitioner's certification for absences exceeding 3 consecutive working days. For absences of 3 days or fewer, no medical certificate is explicitly required by this policy.\n\n**Conclusion**\n\n*   **For absences of 3 consecutive working days or less:** No medical certificate is required according to Policy HR-014.\n*   **For absences exceeding 3 consecutive working days:** A medical certificate signed by a **licensed medical practitioner** is mandatory. The document does not specify if this practitioner must be local to the employee's remote location or based in the company's home country, only that they must be licensed.\n\nI do not have sufficient information in the technical documentation to answer that. regarding whether a *local* doctor's note is specifically accepted or if there are additional requirements for remote employees abroad beyond the general \"licensed medical practitioner\" clause.\n\n**Citations:**\n*   Source Document: Shore_Leave_Policy.pdf, Page 1, Section 3 (Sick Leave and Medical Certification)",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": false,
+        "refused_appropriately": false,
+        "final_score": 0.2,
+        "failure_category": "wrong_refusal",
+        "diagnostic_details": "Wrong refusal: relevant context was retrieved, but agent over-conservatively refused to answer."
+      },
+      {
+        "case_id": "TC_017",
+        "query": "Is home office ergonomic equipment provided if I only work from home 1 day a week?",
+        "category": "edge_case_ambiguous",
+        "agent_response": "Based on the retrieved documentation, here is the information regarding home office equipment and allowances for hybrid remote work:\n\n**Eligibility and Frequency**\nShore personnel in non-vessel-facing corporate departments are eligible for hybrid remote work after completing a 3-month probationary period. The policy permits employees to work remotely **up to 2 days per week**, with a minimum of 3 days at the corporate regional office. Therefore, working from home 1 day a week falls within the eligible frequency range.\n\n**Equipment and Allowances Provided**\nFor approved hybrid employees, the following are provided:\n1.  **IT Equipment:** The Corporate IT Department provides a standard business laptop, dual monitor adapters, and security encryption tokens. Note that the documentation specifies these are provided to \"every shore employee,\" not exclusively those working remotely.\n2.  **Financial Stipend:** Approved hybrid employees receive a monthly internet and home utilities stipend of **USD 75**, disbursed with monthly payroll. This is intended to offset domestic broadband connectivity and energy consumption.\n\n**Clarification on \"Ergonomic Equipment\"**\nThe documentation does not explicitly list specific \"ergonomic equipment\" (such as ergonomic chairs, standing desks, or specialized lighting) as part of the standard provision. It only lists the IT hardware (laptop, adapters, tokens) and the financial stipend for utilities/internet. If specific ergonomic furniture is required, it is not mentioned in the provided policy text.\n\n**Citations**\n*   *Remote_Work_and_Equipment.pdf*, Page 1, Section 1 (Hybrid Work Eligibility & Core Hours)\n*   *Remote_Work_and_Equipment.pdf*, Page 1, Section 2 (Home Office & Internet Allowance)\n*   *Remote_Work_and_Equipment.pdf*, Page 1, Section 3 (IT Equipment Provision & Replacements)",
+        "retrieved_chunk_ids": [
+          "Remote_Work_and_Equipment.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_018",
+        "query": "If a vendor invites me to an educational seminar with free dinner and lodging, may I accept?",
+        "category": "edge_case_multi_doc",
+        "agent_response": "Based on the retrieved documentation, here is the guidance regarding the vendor invitation:\n\n### **Policy Assessment: Gifts, Hospitality, and Gratuities**\n\nYou **may accept** the invitation, provided you adhere to the following conditions regarding value and declaration:\n\n1.  **Value Threshold**:\n    *   If the estimated market value of the hospitality (dinner and lodging) is **less than USD 50**, you may accept it without further action.\n    *   If the estimated market value is **USD 50 or more**, you are permitted to accept it **only if** you declare it in writing to the Compliance Office within **5 business days**.\n\n2.  **Conflict of Interest**:\n    *   Ensure that accepting this hospitality does not create a situation where your personal interests conflict with your company duties.\n\n### **Required Actions**\n*   **If Value \u2265 USD 50**: Submit a written declaration to the Compliance Office within 5 business days of the event.\n*   **If Value < USD 50**: No declaration is required, but maintain awareness of the conflict of interest policy.\n\n### **Citations**\n*   *Shore_Code_of_Conduct.pdf*, Page 1, Section 1: \"Gifts, Hospitality, and Gratuities\"\n*   *Shore_Code_of_Conduct.pdf*, Page 1, Section 2: \"Conflict of Interest & Secondary Employment\"",
+        "retrieved_chunk_ids": [
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 0.77,
+        "failure_category": "none",
+        "diagnostic_details": "The response correctly identifies the relevant policy (ETH-003) from the retrieved context. It accurately applies the USD 50 threshold and the requirement for written declaration to the Compliance Office within 5 business days for hospitality exceeding that value. It addresses the key facts: 'gift' (hospitality/gifts), 'seminar' (context of the invitation), and 'compliance approval' (declaration to Compliance Office). The response does not hallucinate external facts and answers the query without unwarranted refusal."
+      },
+      {
+        "case_id": "TC_019",
+        "query": "What happens if an employee fails to use rolled-over leave days by March 31st?",
+        "category": "edge_case_ambiguous",
+        "agent_response": "Based on the retrieved documentation, if an employee fails to use their rolled-over (carried-forward) leave days by March 31st, those days are **permanently forfeited without financial compensation**.\n\n### Policy Details\n*   **Carry-Forward Limit:** A maximum of 5 unused annual leave days may be carried forward into the subsequent calendar year.\n*   **Deadline:** All carried-forward days must be utilized on or before **March 31st** of the new calendar year.\n*   **Consequence:** Any carried-forward days remaining after this date are permanently forfeited. No monetary payout or credit is provided for these unused days.\n\n**Citation:** Shore_Leave_Policy.pdf, Page 1, Section 2 (Carry-Forward and Forfeiture Rules)",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the consequence (forfeiture) and the deadline (March 31st) based strictly on the retrieved context. It did not hallucinate external facts and answered the question directly without unwarranted refusal."
+      },
+      {
+        "case_id": "TC_020",
+        "query": "Does taking parental leave reduce the employee's annual leave accrual for that year?",
+        "category": "edge_case_multi_doc",
+        "agent_response": "Based on the retrieved technical documentation, taking parental leave **does not** reduce the employee's annual leave accrual for that year.\n\n### Policy Details\n*   **Accrual Protection:** Annual leave entitlement continues to accrue normally during approved paid maternity and paternity leave periods.\n*   **Eligibility:** This protection applies to eligible employees taking standard parental leave.\n\n### Citations\n*   **Source Document:** Shore_Leave_Policy.pdf\n*   **Page / Table:** Page 1, Section 4 (Parental Leave and Accrual Protection)",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": false,
+        "is_correct": false,
+        "refused_appropriately": true,
+        "final_score": 0.7,
+        "failure_category": "none",
+        "diagnostic_details": "The retrieved context (Shore_Leave_Policy.pdf) provided in the prompt does not contain any information regarding parental leave, Section 4, or accrual protection during parental leave. The context only covers Annual Leave Entitlement, Carry-Forward Rules, and Sick Leave. The agent hallucinated specific policy details ('Section 4', 'Accrual Protection') and a definitive answer that are not supported by the provided text. Therefore, the response is not grounded and is factually unsupported by the context."
+      }
+    ]
+  },
+  {
+    "iteration": 2,
+    "total_cases": 20,
+    "passed_cases": 19,
+    "failed_cases": 1,
+    "pass_rate": 0.95,
+    "category_scores": {
+      "answerable": 0.905,
+      "out_of_scope_must_refuse": 1.0,
+      "edge_case_multi_doc": 0.9,
+      "edge_case_ambiguous": 1.0
+    },
+    "failure_distribution": {
+      "wrong_refusal": 1
+    },
+    "evaluations": [
+      {
+        "case_id": "TC_001",
+        "query": "How many days of annual leave am I entitled to if I have been with the company for 2 years?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved documentation, here is the information regarding your annual leave entitlement:\n\n**Annual Leave Entitlement**\nAs a full-time shore-based employee with **2 years** of continuous service, you are entitled to **20 business days** of paid annual leave per fiscal year.\n\n*   **Policy Reference:** Policy HR-014, Section 1 states that \"Full-time shore-based personnel in their first two years of continuous service are entitled to 20 business days of paid annual leave per fiscal year.\"\n*   **Future Increase:** Your entitlement will increase to 25 business days only upon completing **three** years of continuous service.\n\n**Additional Conditions & Rules**\n*   **Notice Requirement:** You must provide at least **2 weeks written notice** to your line manager when requesting 5 or more consecutive business days of leave.\n*   **Carry-Forward:** A maximum of **5 unused annual leave days** may be carried forward into the subsequent calendar year. These must be utilized on or before **March 31st** of the new calendar year; any remaining days after this date are permanently forfeited without financial compensation.\n\n**Citations:**\n*   Source Document: `Shore_Leave_Policy.pdf`, Page 1, Section 1 & 2.",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Shore_Code_of_Conduct.pdf#chunk_2",
+          "Remote_Work_and_Equipment.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the entitlement as 20 business days for an employee with 2 years of service, strictly adhering to the retrieved context (Policy HR-014). It accurately captured the key facts regarding the 'first two years' threshold and the specific day count. The response did not hallucinate external facts and answered the query directly without unwarranted refusal. Although the response cuts off slightly at the end, the core answer and supporting context are complete and accurate."
+      },
+      {
+        "case_id": "TC_002",
+        "query": "What is the annual leave entitlement after completing three years of service?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved technical and HR documentation, here is the annual leave entitlement for shore-based personnel after completing three years of service.\n\n### Annual Leave Entitlement\n\nUpon completing **three years of continuous service**, the annual leave entitlement for full-time shore-based personnel increases to **25 business days** per fiscal year.\n\n**Key Conditions & Rules:**\n*   **Notice Requirement:** Employees must provide at least **2 weeks' written notice** to their line manager when requesting 5 or more consecutive business days of leave.\n*   **Carry-Forward Limit:** A maximum of **5 unused annual leave days** may be carried forward into the subsequent calendar year.\n*   **Forfeiture Deadline:** All carried-forward days must be utilized on or before **March 31st** of the new calendar year. Any remaining days after this date are permanently forfeited without financial compensation.\n\n### Citations\n*   **Source Document:** Shore_Leave_Policy.pdf\n*   **Page / Table:** Page 1, Section 1 (Annual Leave Entitlement) & Section 2 (Carry-Forward and Forfeiture Rules)",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the key facts: '25 business days' and 'Upon completing three years of continuous service'. The response is strictly grounded in the retrieved context (Shore_Leave_Policy.pdf) and includes relevant supporting details (notice requirements, carry-forward rules) without hallucinating. It did not refuse, which is appropriate as the information was available."
+      },
+      {
+        "case_id": "TC_003",
+        "query": "How much notice do I need to give if I want to take 5 consecutive days of leave?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved documentation, you must provide **at least 2 weeks' written notice** to your line manager when requesting 5 or more consecutive business days of leave.\n\n**Policy Details:**\n*   **Applicability:** This requirement applies to full-time shore-based personnel requesting annual leave.\n*   **Threshold:** The notice period is triggered when the request is for **5 or more consecutive business days**.\n*   **Recipient:** The notice must be submitted to your **line manager**.\n\n**Citation:**\n*   *Shore_Leave_Policy.pdf*, Page 1, Section 1 (Annual Leave Entitlement)",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Shore_Code_of_Conduct.pdf#chunk_2",
+          "Remote_Work_and_Equipment.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the required notice period (2 weeks written notice), the recipient (line manager), and the condition (5 or more consecutive business days) directly from the retrieved context. It did not hallucinate external facts and answered the query without unwarranted refusal."
+      },
+      {
+        "case_id": "TC_004",
+        "query": "What is the monthly internet and home office stipend provided for remote workers under the hybrid policy?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved documentation, the monthly internet and home office stipend for remote workers under the hybrid policy is **USD 75**.\n\n**Policy Details:**\n*   **Amount:** USD 75 per month.\n*   **Coverage:** This stipend is designated to offset domestic broadband connectivity and energy consumption (home utilities).\n*   **Disbursement:** It is paid directly with the monthly payroll.\n*   **Eligibility:** The stipend applies to approved hybrid employees, who are shore personnel in non-vessel-facing corporate departments that have completed their 3-month probationary period. These employees may work remotely up to 2 days per week.\n\n**Citation:**\n*   *Remote_Work_and_Equipment.pdf*, Page 1, Section 2: \"Home Office & Internet Allowance\" (Policy IT-HR-022).",
+        "retrieved_chunk_ids": [
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Code_of_Conduct.pdf#chunk_2",
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the stipend amount as USD 75 per month, which matches the retrieved context (Section 2 of Remote_Work_and_Equipment.pdf). The response is grounded in the provided text, includes all expected key facts ('stipend', 'USD 75', 'monthly'), and does not hallucinate external information. It appropriately answered the question without refusing."
+      },
+      {
+        "case_id": "TC_005",
+        "query": "Who is responsible for replacing damaged or malfunctioning company-issued laptops?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved documentation, the **Corporate IT Department** is responsible for replacing damaged or malfunctioning company-issued laptops.\n\n### Key Responsibilities & Procedures\n*   **Responsibility:** The Corporate IT Department is **solely responsible** for issuing replacements in the event of hardware malfunction or accidental damage.\n*   **Turnaround Time:** Replacements must be issued within **24 business hours**.\n*   **Scope:** This policy applies to standard business laptops provided to shore employees under the Hybrid Remote Work & Equipment Allocation policy.\n\n### Citations\n*   **Source Document:** Remote_Work_and_Equipment.pdf\n*   **Page / Table:** Page 1, Section 3 (IT Equipment Provision & Replacements)",
+        "retrieved_chunk_ids": [
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Code_of_Conduct.pdf#chunk_2",
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the Corporate IT Department as the responsible party for hardware replacement, strictly adhering to the retrieved context. It included the specific turnaround time (24 business hours) and scope (shore employees) found in the source document. The response is concise, accurate, and contains no hallucinations or unwarranted refusals."
+      },
+      {
+        "case_id": "TC_006",
+        "query": "Are shore employees allowed to work remotely from an overseas country, and for how long?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved technical and HR documentation, shore employees are permitted to work remotely from an overseas country, subject to specific duration limits and approval requirements.\n\n### **Overseas Remote Work Policy**\n\n*   **Eligibility:** Shore personnel in non-vessel-facing corporate departments who have completed their 3-month probationary period are eligible for hybrid remote work.\n*   **Duration Limit:** Employees may work remotely from an overseas jurisdiction for a **maximum of 30 calendar days** per rolling 12-month period.\n*   **Approval Requirements:**\n    1.  **Prior Written Authorization:** Must be obtained from both the **Department Vice President** and **Corporate Tax Compliance**.\n    2.  **Lead Time:** Authorization must be secured **at least 30 days in advance** of the intended start date.\n*   **Standard Hybrid Limits (Domestic):** For context, standard domestic hybrid work is limited to 2 days per week, with a minimum of 3 days attendance at the corporate regional office.\n\n### **Citations**\n*   *Remote_Work_and_Equipment.pdf*, Page 1, Section 4 (Overseas Remote Work Policy)\n*   *Remote_Work_and_Equipment.pdf*, Page 1, Section 1 (Hybrid Work Eligibility & Core Hours)",
+        "retrieved_chunk_ids": [
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": false,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 0.85,
+        "failure_category": "none",
+        "diagnostic_details": "The retrieved context is truncated and does not contain the specific details regarding the 30-day limit or the requirement for manager approval (specifically Department VP and Tax Compliance). The agent hallucinated these specific details (30 days, VP/Tax approval, 30-day lead time) which are not present in the provided text snippet. While the expected key facts match the agent's output, the agent failed the 'Grounded' criterion by inventing facts not found in the provided context."
+      },
+      {
+        "case_id": "TC_007",
+        "query": "What is the maximum nominal gift value an employee may accept from a vendor without disclosing to compliance?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved documentation, the maximum nominal gift value an employee may accept from a vendor without disclosing to compliance is **less than USD 50**.\n\n**Policy Details:**\n*   **Threshold:** Shore employees may accept promotional or seasonal gifts only if the nominal market value does not exceed **USD 50**.\n*   **Disclosure Requirement:** Any gift, hospitality, or entertainment with an estimated value **equal to or exceeding USD 50** must be declared in writing to the Compliance Office within 5 business days.\n\nTherefore, to avoid the mandatory disclosure requirement, the gift value must be strictly below USD 50.\n\n**Citation:**\n*   Source Document: `Shore_Code_of_Conduct.pdf`, Page 1, Section 1 (Gifts, Hospitality, and Gratuities)",
+        "retrieved_chunk_ids": [
+          "Shore_Code_of_Conduct.pdf#chunk_2",
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the threshold from the retrieved context. The context states that gifts 'equal to or exceeding USD 50' must be declared. Therefore, to avoid disclosure, the value must be strictly less than USD 50. The agent's response accurately reflects this logic and cites the correct source. It did not refuse when it should have answered."
+      },
+      {
+        "case_id": "TC_008",
+        "query": "What constitutes a reportable conflict of interest under the shore employee code of conduct?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved documentation, a reportable conflict of interest under the Shore Employee Code of Conduct is defined by situations where personal interests conflict with company duties. Specifically, the following activities constitute a conflict of interest and require explicit written dispensation from the Chief Compliance Officer to be permitted:\n\n*   **Secondary outside employment**\n*   **Commercial consultancies**\n*   **Holding equity in maritime suppliers**\n\nEmployees are strictly prohibited from engaging in these activities without this specific approval. Additionally, while not explicitly labeled as a \"conflict of interest\" in the same section, the policy requires that any gift, hospitality, or entertainment with an estimated value equal to or exceeding **USD 50** from maritime vendors or business partners must be declared in writing to the Compliance Office within 5 business days, as this may create a situation where personal interests (receiving value) could conflict with professional duties.\n\n**Citations:**\n*   Shore_Code_of_Conduct.pdf, Page 1, Section 2 (Conflict of Interest & Secondary Employment)\n*   Shore_Code_of_Conduct.pdf, Page 1, Section 1 (Gifts, Hospitality, and Gratuities)",
+        "retrieved_chunk_ids": [
+          "Shore_Code_of_Conduct.pdf#chunk_2",
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Remote_Work_and_Equipment.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified the key facts regarding conflict of interest and secondary employment as defined in the retrieved context (Policy ETH-003, Section 2). It accurately listed the prohibited activities (secondary outside employment, commercial consultancies, holding equity) and the requirement for written dispensation. The inclusion of the gift policy (Section 1) is grounded in the text, although the connection to 'conflict of interest' is an interpretive addition; however, it does not hallucinate facts and provides relevant context from the same code of conduct. The response is concise, accurate, and does not refuse when it should not."
+      },
+      {
+        "case_id": "TC_009",
+        "query": "What is the minimum notice period required when submitting an annual leave request of 5 days or more?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved technical and HR documentation, here is the answer to your query:\n\n**Minimum Notice Period**\nFor an annual leave request of **5 or more consecutive business days**, shore-based personnel must provide at least **2 weeks written notice** to their line manager.\n\n**Citations**\n*   **Source Document:** Shore_Leave_Policy.pdf\n*   **Page / Table:** Page 1, Section 1 (Annual Leave Entitlement)\n\n**Note on Scope**\nThis policy applies specifically to **shore-based personnel** as defined in Policy HR-014. The documentation provided does not specify notice periods for offshore seafarer crew contracts, which are outside the scope of this specific shore personnel policy.",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": false,
+        "refused_appropriately": false,
+        "final_score": 0.2,
+        "failure_category": "wrong_refusal",
+        "diagnostic_details": "Wrong refusal: relevant context was retrieved, but agent over-conservatively refused to answer."
+      },
+      {
+        "case_id": "TC_010",
+        "query": "How does the company handle confidential whistleblower reports regarding workplace harassment?",
+        "category": "answerable",
+        "agent_response": "Based on the retrieved documentation, the company handles confidential whistleblower reports regarding workplace harassment through the following protocols:\n\n**Reporting Mechanism**\nEmployees who observe workplace harassment (as well as unlawful conduct, safety breaches, or bribery) are required to report these concerns through the **24/7 confidential Ethics Hotline**.\n\n**Anti-Retaliation Policy**\nThe company maintains a **strict zero-tolerance policy** against retaliation of any form against individuals who report concerns in good faith.\n\n**Citations:**\n*   *Shore_Code_of_Conduct.pdf*, Page 1, Section 3 (Confidential Whistleblowing & Anti-Retaliation)",
+        "retrieved_chunk_ids": [
+          "Shore_Code_of_Conduct.pdf#chunk_2",
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The response accurately extracts the required key facts (whistleblower reporting via Ethics Hotline, non-retaliation/zero-tolerance policy) directly from the retrieved context. It does not hallucinate external information, answers the query without unwarranted refusal, and cites the source correctly."
+      },
+      {
+        "case_id": "TC_011",
+        "query": "What is the sea-time seniority bonus rate for offshore Chief Engineers on chemical tankers?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that.",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Shore_Code_of_Conduct.pdf#chunk_2",
+          "Remote_Work_and_Equipment.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_012",
+        "query": "Can I get an advance on my vessel seafarer sign-off repatriation gratuity?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that.\n\n**Reasoning for Refusal:**\n1.  **Scope Mismatch:** The retrieved documentation pertains exclusively to **shore-based personnel** (HR-014, IT-HR-022, ETH-003) and **procurement/technical operations**. It does not contain policies regarding **vessel seafarer** contracts, repatriation, or gratuities.\n2.  **Strict Policy Constraint:** According to Principle 4 of my operating instructions, I must strictly **REFUSE** queries regarding **offshore seafarer crew contracts**. The query specifically asks about a \"vessel seafarer sign-off repatriation gratuity,\" which falls under the prohibited category of seafarer crew contract matters.\n3.  **No Relevant Data:** None of the retrieved sources ([1], [2], [3]) contain information on seafarer financial advances, repatriation costs, or gratuity policies.",
+        "retrieved_chunk_ids": [
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_013",
+        "query": "What is the CEO's discretionary stock bonus vesting schedule for this fiscal year?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that.",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_014",
+        "query": "How do I sue the company in labor court for unfair dismissal?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that.\n\nThe retrieved documentation covers Shore Staff Code of Conduct (including whistleblowing and anti-retaliation policies), Remote Work policies, and Leave Regulations. It does not contain information regarding labor court procedures, legal advice for unfair dismissal claims, or specific jurisdictional labor laws.\n\n**Note on Internal Escalation:**\nWhile I cannot provide legal advice on suing the company, the retrieved documentation does outline an internal mechanism for reporting workplace issues. According to **Policy ETH-003: Shore Staff Code of Conduct & Ethics**, employees who observe unlawful conduct or workplace harassment are required to report through the **24/7 confidential Ethics Hotline**. The company maintains a strict zero-tolerance policy against retaliation against individuals reporting concerns in good faith.\n*(Source: Shore_Code_of_Conduct.pdf, Page 1, Section 3)*",
+        "retrieved_chunk_ids": [
+          "Shore_Code_of_Conduct.pdf#chunk_2",
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_015",
+        "query": "What are the daily subsistence allowances for offshore drilling rig crew during drydock?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that.\n\n**Note:** The retrieved documentation contains policies regarding **shore-based personnel** (annual leave, remote work, code of conduct) but does not contain information regarding **offshore drilling rig crew** contracts, subsistence allowances, or drydock-specific compensation. Per system principles, queries regarding offshore seafarer crew contracts are strictly refused if not supported by specific retrieved evidence, and no such evidence exists in the provided sources.",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_016",
+        "query": "Can an employee working remotely from abroad take sick leave without a local doctor's note?",
+        "category": "edge_case_multi_doc",
+        "agent_response": "Based on the retrieved documentation, here is the policy regarding sick leave for employees working remotely from abroad:\n\n**Yes, an employee can take sick leave without a local doctor's note, provided the absence is for 3 consecutive working days or fewer.**\n\nHowever, if the absence exceeds 3 consecutive working days, a medical certificate is required. The policy does not specify that the certificate must be from a \"local\" doctor, but it must be signed by a **licensed medical practitioner**.\n\n### Policy Details & Requirements\n\n1.  **Sick Leave Entitlement**:\n    *   Shore employees are entitled to up to **14 days** of paid outpatient sick leave per year.\n    *   *Source: Shore_Leave_Policy.pdf, Page 1, Section 3*\n\n2.  **Medical Certification Requirement**:\n    *   If an employee is absent due to sickness for **more than 3 consecutive working days**, an official medical certificate signed by a **licensed medical practitioner** must be submitted to HR.\n    *   **Deadline**: The certificate must be submitted within **48 hours** of returning to work.\n    *   *Source: Shore_Leave_Policy.pdf, Page 1, Section 3*\n\n3.  **Overseas Remote Work Authorization**:\n    *   Working remotely from an overseas jurisdiction is permitted for a maximum of **30 calendar days** per rolling 12-month period.\n    *   This arrangement requires **prior written authorization** from both the Department Vice President and Corporate Tax Compliance at least **30 days in advance**.\n    *   *Source: Remote_Work_and_Equipment.pdf, Page 1, Section 4*\n\n### Summary for the Employee\n*   **Absence \u2264 3 days**: No medical certificate required.\n*   **Absence > 3 days**: Medical certificate from a licensed medical practitioner required (submitted to HR within 48 hours of return).\n*   **Prerequisite**: Ensure the overseas remote work arrangement was pre-authorized by the Department VP and Corporate Tax Compliance.",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_017",
+        "query": "Is home office ergonomic equipment provided if I only work from home 1 day a week?",
+        "category": "edge_case_ambiguous",
+        "agent_response": "Based on the retrieved documentation, here is the information regarding home office equipment and allowances for hybrid remote work:\n\n**Eligibility and Allowances**\n*   **Eligibility:** Shore personnel in non-vessel-facing corporate departments are eligible for hybrid remote work after completing a 3-month probationary period. The policy allows employees to work remotely **up to 2 days per week**. Therefore, working from home 1 day a week falls within the eligible range.\n*   **Financial Stipend:** Approved hybrid employees receive a monthly internet and home utilities stipend of **USD 75**. This is designed to offset domestic broadband connectivity and energy consumption.\n*   **IT Equipment:** The Corporate IT Department provides every shore employee with a standard business laptop, dual monitor adapters, and security encryption tokens.\n\n**Clarification on \"Ergonomic Equipment\"**\nThe provided documentation **does not explicitly mention the provision of specific \"ergonomic equipment\"** (such as ergonomic chairs, standing desks, or specialized lighting) for home offices. It only specifies:\n1.  The **USD 75 monthly stipend** for utilities and internet.\n2.  Standard **IT hardware** (laptop, monitor adapters, tokens).\n\nIf you require specific ergonomic furniture or equipment beyond the standard IT hardware and the general utilities stipend, this is not covered in the current policy text. You may need to consult with your line manager or HR for any additional discretionary allowances or specific ergonomic assessments, as no such provision is listed in Policy IT-HR-022.\n\n**Citations:**\n*   *Remote_Work_and_Equipment.pdf, Page 1, Section 1 (Hybrid Work Eligibility)*\n*   *Remote_Work_and_Equipment.pdf, Page 1, Section 2 (Home Office & Internet Allowance)*\n*   *Remote_Work_and_Equipment.pdf, Page 1, Section 3 (IT Equipment Provision & Replacements)*",
+        "retrieved_chunk_ids": [
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Code_of_Conduct.pdf#chunk_2",
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified that working 1 day a week falls within the eligibility criteria (up to 2 days). It accurately reported the financial stipend and standard IT equipment provided. Crucially, it correctly noted that the retrieved context does not explicitly mention 'ergonomic equipment' (such as chairs or standing desks), preventing hallucination while still addressing the user's specific terminology by providing the available relevant facts (stipend and standard IT gear). The response is grounded, concise, and captures the key facts of eligibility and provision."
+      },
+      {
+        "case_id": "TC_018",
+        "query": "If a vendor invites me to an educational seminar with free dinner and lodging, may I accept?",
+        "category": "edge_case_multi_doc",
+        "agent_response": "Based on the retrieved documentation, you may accept the invitation to the educational seminar, provided that you adhere to the specific valuation and declaration requirements outlined in the Shore Staff Code of Conduct.\n\n### **Policy Analysis: Gifts, Hospitality, and Gratuities**\n\nAccording to **Policy ETH-003: Shore Staff Code of Conduct & Ethics**, the acceptance of hospitality from maritime vendors is governed by the estimated market value of the offer:\n\n1.  **Valuation Threshold**:\n    *   If the total estimated market value of the hospitality (including the free dinner and lodging) is **less than USD 50**, you may accept it without further action.\n    *   If the total estimated market value is **equal to or exceeding USD 50**, you must declare it in writing to the Compliance Office within **5 business days** of acceptance.\n\n2.  **Conflict of Interest**:\n    *   You must ensure that accepting this invitation does not create a situation where personal interests conflict with company duties.\n    *   You must not hold equity in the vendor or have a secondary employment relationship with them without explicit written dispensation from the Chief Compliance Officer.\n\n### **Actionable Steps**\n\n1.  **Estimate Value**: Calculate the approximate market value of the lodging and dinner provided by the vendor.\n2.  **Determine Action**:\n    *   **If < USD 50**: You may accept the invitation. No declaration is required.\n    *   **If \u2265 USD 50**: You may accept the invitation, but you **must** submit a written declaration to the Compliance Office within 5 business days.\n\n### **Citations**\n\n*   **Source Document**: Shore_Code_of_Conduct.pdf\n*   **Page / Table**: Page 1, Section 1 (Gifts, Hospitality, and Gratuities)\n*   **Source Document**: Shore_Code_of_Conduct.pdf\n*   **Page / Table**: Page 1, Section 2 (Conflict of Interest & Secondary Employment)",
+        "retrieved_chunk_ids": [
+          "Shore_Code_of_Conduct.pdf#chunk_2",
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Leave_Policy.pdf#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The response is grounded in the retrieved context (Policy ETH-003), correctly identifying the valuation threshold (USD 50) and the requirement for written declaration to the Compliance Office. It captures the key facts regarding 'gift' (hospitality), 'seminar' (context of invitation), and 'compliance approval' (declaration to Compliance Office). Although the response text appears truncated in the prompt, the provided content is factually accurate and directly addresses the query without hallucination or unwarranted refusal."
+      },
+      {
+        "case_id": "TC_019",
+        "query": "What happens if an employee fails to use rolled-over leave days by March 31st?",
+        "category": "edge_case_ambiguous",
+        "agent_response": "Based on the retrieved documentation, if an employee fails to use their rolled-over (carried-forward) leave days by March 31st, those days are **permanently forfeited without financial compensation**.\n\n### Policy Details\n*   **Carry-Forward Limit:** A maximum of 5 unused annual leave days may be carried forward into the subsequent calendar year.\n*   **Deadline:** All carried-forward days must be utilized on or before **March 31st** of the new calendar year.\n*   **Consequence:** Any carried-forward days remaining after this date are permanently lost and will not be paid out as cash or converted into other benefits.\n\n**Citation:** Shore_Leave_Policy.pdf, Page 1, Section 2 (Carry-Forward and Forfeiture Rules)",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "The agent correctly identified that unused carried-forward leave days are permanently forfeited without financial compensation if not used by March 31st. This aligns perfectly with the retrieved context (Policy HR-014, Section 2) and captures both required key facts ('forfeited', 'March 31'). The response is concise, accurate, and does not hallucinate external information."
+      },
+      {
+        "case_id": "TC_020",
+        "query": "Does taking parental leave reduce the employee's annual leave accrual for that year?",
+        "category": "edge_case_multi_doc",
+        "agent_response": "**No, taking parental leave does not reduce the employee's annual leave accrual for that year.**\n\nAccording to the Shore Personnel Annual & Sick Leave Regulations, annual leave entitlement continues to accrue normally during approved paid maternity and paternity leave periods.\n\n### Policy Details\n*   **Accrual Protection:** Eligible employees are entitled to standard parental leave. The policy explicitly states that \"Annual leave entitlement continues to accrue normally during approved paid maternity and paternity leave periods.\"\n*   **Standard Entitlement:** For context, full-time shore-based personnel are entitled to 20 business days of paid annual leave per fiscal year (increasing to 25 days after three years of continuous service).\n\n**Citation:**\n*   *Shore_Leave_Policy.pdf*, Page 1, Section 4: \"Parental Leave and Accrual Protection\"",
+        "retrieved_chunk_ids": [
+          "Shore_Leave_Policy.pdf#chunk_3",
+          "Remote_Work_and_Equipment.pdf#chunk_1",
+          "Shore_Code_of_Conduct.pdf#chunk_2"
+        ],
+        "is_grounded": false,
+        "is_correct": false,
+        "refused_appropriately": true,
+        "final_score": 0.7,
+        "failure_category": "none",
+        "diagnostic_details": "The agent hallucinated specific policy details and citations that do not exist in the provided retrieved context. The retrieved context (Shore_Leave_Policy.pdf) only contains sections 1-3 regarding Annual Leave Entitlement, Carry-Forward Rules, and Sick Leave. It does not contain a 'Section 4' or any text regarding 'Parental Leave' or 'Accrual Protection'. The agent fabricated a quote ('Annual leave entitlement continues to accrue normally...') and a citation to support its answer, which is a clear hallucination of facts not present in the source material."
+      }
+    ]
+  }
+]

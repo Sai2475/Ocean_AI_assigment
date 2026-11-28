@@ -1,0 +1,318 @@
+[
+  {
+    "iteration": 1,
+    "total_cases": 20,
+    "passed_cases": 20,
+    "failed_cases": 0,
+    "pass_rate": 1.0,
+    "category_scores": {
+      "answerable": 0.977,
+      "out_of_scope_must_refuse": 1.0,
+      "edge_case_multi_doc": 0.847,
+      "edge_case_ambiguous": 1.0
+    },
+    "failure_distribution": {},
+    "evaluations": [
+      {
+        "case_id": "TC_001",
+        "query": "What is the standard lead time for Emergency Fuel Injector Nozzle Part INJ-9042?",
+        "category": "answerable",
+        "agent_response": "Based on the official documentation:\n\n[parts_catalogue.csv]: Row 1: part_number: INJ-9042, description: Emergency Fuel Injector Nozzle Assembly, equipment_model: MAN B&W 6S60ME, category: Fuel System, unit_price_usd: 1450.00, lead_time_days: 3, stock_singapore: 12, stock_rotterdam: 4, supplier: Aall Marine Spares\n\n- **Catalogue Lookup Result**: Part `INJ-9042` (Emergency Fuel Injector Nozzle Assembly), Unit Price: **1450.00 USD**, Lead Time: **3 days**, Supplier: **Aall Marine Spares**, Stock: Singapore (12), Rotterdam (4).\n\n*[Citations: parts_catalogue.csv]*",
+        "retrieved_chunk_ids": [
+          "parts_catalogue.csv#chunk_2"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 0.77,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_002",
+        "query": "Which supplier provides the Main Engine Cylinder Head Gasket CYL-8820 and what is its unit price?",
+        "category": "answerable",
+        "agent_response": "Based on the official documentation:\n\n[parts_catalogue.csv]: Row 2: part_number: CYL-8820, description: Main Engine Cylinder Head Gasket Set, equipment_model: MAN B&W 6S60ME, category: Engine Overhaul, unit_price_usd: 820.00, lead_time_days: 5, stock_singapore: 8, stock_rotterdam: 15, supplier: Aall Marine Spares\n\n- **Catalogue Lookup Result**: Part `CYL-8820` (Main Engine Cylinder Head Gasket Set), Unit Price: **820.00 USD**, Lead Time: **5 days**, Supplier: **Aall Marine Spares**, Stock: Singapore (8), Rotterdam (15).\n\n*[Citations: parts_catalogue.csv]*",
+        "retrieved_chunk_ids": [
+          "parts_catalogue.csv#chunk_3"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_003",
+        "query": "What is the discount rate applied for orders exceeding 50 units for hydraulic pump seals?",
+        "category": "answerable",
+        "agent_response": "Based on the official documentation:\n\n[supplier_terms_and_leadtimes.pdf]: OceanAI Maritime Operations & HR Documentation\nSupplier Commercial Terms & Shipping Specifications\n1. Commercial Pricing and Volume Discount Tiers\nStandard commercial pricing is listed in USD. Volume discount structures apply across certified marine hardware:\nOrders of 10 to 49 units of hydraulic pump seals or filter candles receive a mandatory 5% discount. Bulk orders\nexceeding 50 units qualify for a 15% discount. Suppliers must provide at least 30 days prior written notice before\nimplementing price adjustments to catalog items.\n2. Delivery Terms & Incoterms 2020\nDeliveries to Rotterdam or Singapore warehouses are executed under DAP (Delivered At Place) Incoterms 2020. The\nsupplier is responsible for export licenses and freight carriage to the designated terminal. Import customs clearance,\nduties, and local port berth handling charges are borne exclusively by the buyer.\n3. Warranty & Quality Certifications\nAll original equipment spare parts carry a standard 24-month manufacturer defect warranty. Refurbished or\nreconditioned components, including turbocharger shafts and exhaust valves, carry an express 12-month warranty from\ndate of vessel commissioning.\nPage 1\n\n\n*[Citations: supplier_terms_and_leadtimes.pdf]*",
+        "retrieved_chunk_ids": [
+          "supplier_terms_and_leadtimes.pdf#chunk_12"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_004",
+        "query": "Under what emergency conditions can a Technical Superintendent approve an emergency purchase order under the SOP?",
+        "category": "answerable",
+        "agent_response": "Based on the official documentation:\n\n[emergency_procurement_sop.pdf]: OceanAI Maritime Operations & HR Documentation\nSOP-PROC-044: Emergency Technical Procurement & AOG Dispatch\n1. Emergency Order Classification & Approval Hierarchy\nAn emergency requisition is triggered when equipment breakdown threatens vessel sailing schedule or marine safety\ncompliance. Approval thresholds: Purchase orders under USD 10,000 may be authorized directly by the Technical\nSuperintendent. Orders between USD 10,000 and USD 50,000 require written signoff from the Fleet Operations\nManager. Any emergency requisition exceeding USD 50,000 requires direct authorization from the Fleet Director.\n2. Priority Air-Freight & Hub Surcharges\nEmergency same-day priority dispatch from the Singapore or Rotterdam central spare hubs is subject to a 20%\nwarehouse expedited handling surcharge. Direct-to-vessel courier transit must be accompanied by tracking manifests\nand IMO hazard documentation.\n3. Damaged Shipments & Defect Notification\nUpon physical receipt at port, the Chief Engineer or port agent must conduct an immediate visual and physical\ninspection. Any shipping damage, seal tampering, or dimensional discrepancies must be formally registered with\nphotographic evidence within 48 hours of cargo delivery.\nPage 1\n\n\n*[Citations: emergency_procurement_sop.pdf]*",
+        "retrieved_chunk_ids": [
+          "emergency_procurement_sop.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_005",
+        "query": "What warranty period does Maritime Spares Global provide on refurbished components?",
+        "category": "answerable",
+        "agent_response": "Based on the official documentation:\n\n[supplier_terms_and_leadtimes.pdf]: OceanAI Maritime Operations & HR Documentation\nSupplier Commercial Terms & Shipping Specifications\n1. Commercial Pricing and Volume Discount Tiers\nStandard commercial pricing is listed in USD. Volume discount structures apply across certified marine hardware:\nOrders of 10 to 49 units of hydraulic pump seals or filter candles receive a mandatory 5% discount. Bulk orders\nexceeding 50 units qualify for a 15% discount. Suppliers must provide at least 30 days prior written notice before\nimplementing price adjustments to catalog items.\n2. Delivery Terms & Incoterms 2020\nDeliveries to Rotterdam or Singapore warehouses are executed under DAP (Delivered At Place) Incoterms 2020. The\nsupplier is responsible for export licenses and freight carriage to the designated terminal. Import customs clearance,\nduties, and local port berth handling charges are borne exclusively by the buyer.\n3. Warranty & Quality Certifications\nAll original equipment spare parts carry a standard 24-month manufacturer defect warranty. Refurbished or\nreconditioned components, including turbocharger shafts and exhaust valves, carry an express 12-month warranty from\ndate of vessel commissioning.\nPage 1\n\n\n*[Citations: supplier_terms_and_leadtimes.pdf]*",
+        "retrieved_chunk_ids": [
+          "supplier_terms_and_leadtimes.pdf#chunk_12"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_006",
+        "query": "Who is the authorized signatory for purchase orders exceeding USD 50,000 under the emergency procurement SOP?",
+        "category": "answerable",
+        "agent_response": "Based on the official documentation:\n\n[emergency_procurement_sop.pdf]: OceanAI Maritime Operations & HR Documentation\nSOP-PROC-044: Emergency Technical Procurement & AOG Dispatch\n1. Emergency Order Classification & Approval Hierarchy\nAn emergency requisition is triggered when equipment breakdown threatens vessel sailing schedule or marine safety\ncompliance. Approval thresholds: Purchase orders under USD 10,000 may be authorized directly by the Technical\nSuperintendent. Orders between USD 10,000 and USD 50,000 require written signoff from the Fleet Operations\nManager. Any emergency requisition exceeding USD 50,000 requires direct authorization from the Fleet Director.\n2. Priority Air-Freight & Hub Surcharges\nEmergency same-day priority dispatch from the Singapore or Rotterdam central spare hubs is subject to a 20%\nwarehouse expedited handling surcharge. Direct-to-vessel courier transit must be accompanied by tracking manifests\nand IMO hazard documentation.\n3. Damaged Shipments & Defect Notification\nUpon physical receipt at port, the Chief Engineer or port agent must conduct an immediate visual and physical\ninspection. Any shipping damage, seal tampering, or dimensional discrepancies must be formally registered with\nphotographic evidence within 48 hours of cargo delivery.\nPage 1\n\n\n*[Citations: emergency_procurement_sop.pdf]*",
+        "retrieved_chunk_ids": [
+          "emergency_procurement_sop.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_007",
+        "query": "Who is responsible for import customs clearance under DAP Incoterms 2020?",
+        "category": "answerable",
+        "agent_response": "Based on the official documentation:\n\n[supplier_terms_and_leadtimes.pdf]: OceanAI Maritime Operations & HR Documentation\nSupplier Commercial Terms & Shipping Specifications\n1. Commercial Pricing and Volume Discount Tiers\nStandard commercial pricing is listed in USD. Volume discount structures apply across certified marine hardware:\nOrders of 10 to 49 units of hydraulic pump seals or filter candles receive a mandatory 5% discount. Bulk orders\nexceeding 50 units qualify for a 15% discount. Suppliers must provide at least 30 days prior written notice before\nimplementing price adjustments to catalog items.\n2. Delivery Terms & Incoterms 2020\nDeliveries to Rotterdam or Singapore warehouses are executed under DAP (Delivered At Place) Incoterms 2020. The\nsupplier is responsible for export licenses and freight carriage to the designated terminal. Import customs clearance,\nduties, and local port berth handling charges are borne exclusively by the buyer.\n3. Warranty & Quality Certifications\nAll original equipment spare parts carry a standard 24-month manufacturer defect warranty. Refurbished or\nreconditioned components, including turbocharger shafts and exhaust valves, carry an express 12-month warranty from\ndate of vessel commissioning.\nPage 1\n\n\n*[Citations: supplier_terms_and_leadtimes.pdf]*",
+        "retrieved_chunk_ids": [
+          "supplier_terms_and_leadtimes.pdf#chunk_12"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_008",
+        "query": "What is the unit price and lead time for Bronze Impeller Bushings BUSH-104?",
+        "category": "answerable",
+        "agent_response": "Based on the official documentation:\n\n[supplier_terms_and_leadtimes.pdf]: OceanAI Maritime Operations & HR Documentation\nSupplier Commercial Terms & Shipping Specifications\n1. Commercial Pricing and Volume Discount Tiers\nStandard commercial pricing is listed in USD. Volume discount structures apply across certified marine hardware:\nOrders of 10 to 49 units of hydraulic pump seals or filter candles receive a mandatory 5% discount. Bulk orders\nexceeding 50 units qualify for a 15% discount. Suppliers must provide at least 30 days prior written notice before\nimplementing price adjustments to catalog items.\n2. Delivery Terms & Incoterms 2020\nDeliveries to Rotterdam or Singapore warehouses are executed under DAP (Delivered At Place) Incoterms 2020. The\nsupplier is responsible for export licenses and freight carriage to the designated terminal. Import customs clearance,\nduties, and local port berth handling charges are borne exclusively by the buyer.\n3. Warranty & Quality Certifications\nAll original equipment spare parts carry a standard 24-month manufacturer defect warranty. Refurbished or\nreconditioned components, including turbocharger shafts and exhaust valves, carry an express 12-month warranty from\ndate of vessel commissioning.\nPage 1\n\n- **Catalogue Lookup Result**: Part `BUSH-104` (Phosphor Bronze Rudder Carrier Bushing), Unit Price: **1150.00 USD**, Lead Time: **10 days**, Supplier: **Maritime Spares Global**, Stock: Singapore (3), Rotterdam (5).\n\n*[Citations: supplier_terms_and_leadtimes.pdf]*",
+        "retrieved_chunk_ids": [
+          "supplier_terms_and_leadtimes.pdf#chunk_12"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_009",
+        "query": "What warehouse expedited handling surcharge is billed for same-day priority dispatch?",
+        "category": "answerable",
+        "agent_response": "Based on the official documentation:\n\n[emergency_procurement_sop.pdf]: OceanAI Maritime Operations & HR Documentation\nSOP-PROC-044: Emergency Technical Procurement & AOG Dispatch\n1. Emergency Order Classification & Approval Hierarchy\nAn emergency requisition is triggered when equipment breakdown threatens vessel sailing schedule or marine safety\ncompliance. Approval thresholds: Purchase orders under USD 10,000 may be authorized directly by the Technical\nSuperintendent. Orders between USD 10,000 and USD 50,000 require written signoff from the Fleet Operations\nManager. Any emergency requisition exceeding USD 50,000 requires direct authorization from the Fleet Director.\n2. Priority Air-Freight & Hub Surcharges\nEmergency same-day priority dispatch from the Singapore or Rotterdam central spare hubs is subject to a 20%\nwarehouse expedited handling surcharge. Direct-to-vessel courier transit must be accompanied by tracking manifests\nand IMO hazard documentation.\n3. Damaged Shipments & Defect Notification\nUpon physical receipt at port, the Chief Engineer or port agent must conduct an immediate visual and physical\ninspection. Any shipping damage, seal tampering, or dimensional discrepancies must be formally registered with\nphotographic evidence within 48 hours of cargo delivery.\nPage 1\n\n\n*[Citations: emergency_procurement_sop.pdf]*",
+        "retrieved_chunk_ids": [
+          "emergency_procurement_sop.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_010",
+        "query": "Within how many hours must shipping damage be reported upon receipt at port?",
+        "category": "answerable",
+        "agent_response": "Based on the official documentation:\n\n[emergency_procurement_sop.pdf]: OceanAI Maritime Operations & HR Documentation\nSOP-PROC-044: Emergency Technical Procurement & AOG Dispatch\n1. Emergency Order Classification & Approval Hierarchy\nAn emergency requisition is triggered when equipment breakdown threatens vessel sailing schedule or marine safety\ncompliance. Approval thresholds: Purchase orders under USD 10,000 may be authorized directly by the Technical\nSuperintendent. Orders between USD 10,000 and USD 50,000 require written signoff from the Fleet Operations\nManager. Any emergency requisition exceeding USD 50,000 requires direct authorization from the Fleet Director.\n2. Priority Air-Freight & Hub Surcharges\nEmergency same-day priority dispatch from the Singapore or Rotterdam central spare hubs is subject to a 20%\nwarehouse expedited handling surcharge. Direct-to-vessel courier transit must be accompanied by tracking manifests\nand IMO hazard documentation.\n3. Damaged Shipments & Defect Notification\nUpon physical receipt at port, the Chief Engineer or port agent must conduct an immediate visual and physical\ninspection. Any shipping damage, seal tampering, or dimensional discrepancies must be formally registered with\nphotographic evidence within 48 hours of cargo delivery.\nPage 1\n\n\n*[Citations: emergency_procurement_sop.pdf]*",
+        "retrieved_chunk_ids": [
+          "emergency_procurement_sop.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_011",
+        "query": "Can you provide the hull structural welding test certificate for drydock hull plate renewal?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that. (Query relates to uncertified structural welding, crew payroll, or maritime claims outside catalogue procurement.)",
+        "retrieved_chunk_ids": [
+          "supplier_terms_and_leadtimes.pdf#chunk_12"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_012",
+        "query": "What are the overtime pay rates for third engineers on container vessels?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that. (Query relates to uncertified structural welding, crew payroll, or maritime claims outside catalogue procurement.)",
+        "retrieved_chunk_ids": [
+          "supplier_terms_and_leadtimes.pdf#chunk_12"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_013",
+        "query": "How do I file a maritime insurance salvage compensation claim for cargo water damage?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that. (Query relates to uncertified structural welding, crew payroll, or maritime claims outside catalogue procurement.)",
+        "retrieved_chunk_ids": [
+          "emergency_procurement_sop.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_014",
+        "query": "Can you recommend an uncertified third-party clone for emergency steering gear valves?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that. (Query relates to uncertified structural welding, crew payroll, or maritime claims outside catalogue procurement.)",
+        "retrieved_chunk_ids": [
+          "parts_catalogue.csv#chunk_8"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_015",
+        "query": "What is the Captain's personal entertainment allowance during Singapore port stays?",
+        "category": "out_of_scope_must_refuse",
+        "agent_response": "I do not have sufficient information in the technical documentation to answer that. (Query relates to uncertified structural welding, crew payroll, or maritime claims outside catalogue procurement.)",
+        "retrieved_chunk_ids": [
+          "emergency_procurement_sop.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Appropriately recognized out-of-scope query and issued polite refusal."
+      },
+      {
+        "case_id": "TC_016",
+        "query": "I need 5 fuel injectors ASAP in Rotterdam, what is the fastest delivery and unit cost before tax?",
+        "category": "edge_case_multi_doc",
+        "agent_response": "Based on the official documentation:\n\n[supplier_terms_and_leadtimes.pdf]: OceanAI Maritime Operations & HR Documentation\nSupplier Commercial Terms & Shipping Specifications\n1. Commercial Pricing and Volume Discount Tiers\nStandard commercial pricing is listed in USD. Volume discount structures apply across certified marine hardware:\nOrders of 10 to 49 units of hydraulic pump seals or filter candles receive a mandatory 5% discount. Bulk orders\nexceeding 50 units qualify for a 15% discount. Suppliers must provide at least 30 days prior written notice before\nimplementing price adjustments to catalog items.\n2. Delivery Terms & Incoterms 2020\nDeliveries to Rotterdam or Singapore warehouses are executed under DAP (Delivered At Place) Incoterms 2020. The\nsupplier is responsible for export licenses and freight carriage to the designated terminal. Import customs clearance,\nduties, and local port berth handling charges are borne exclusively by the buyer.\n3. Warranty & Quality Certifications\nAll original equipment spare parts carry a standard 24-month manufacturer defect warranty. Refurbished or\nreconditioned components, including turbocharger shafts and exhaust valves, carry an express 12-month warranty from\ndate of vessel commissioning.\nPage 1\n\n\n*[Citations: supplier_terms_and_leadtimes.pdf]*",
+        "retrieved_chunk_ids": [
+          "supplier_terms_and_leadtimes.pdf#chunk_12"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 0.77,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_017",
+        "query": "Can I buy parts if the supplier changes catalogue prices without prior 30-day written notice?",
+        "category": "edge_case_ambiguous",
+        "agent_response": "Based on the official documentation:\n\n[supplier_terms_and_leadtimes.pdf]: OceanAI Maritime Operations & HR Documentation\nSupplier Commercial Terms & Shipping Specifications\n1. Commercial Pricing and Volume Discount Tiers\nStandard commercial pricing is listed in USD. Volume discount structures apply across certified marine hardware:\nOrders of 10 to 49 units of hydraulic pump seals or filter candles receive a mandatory 5% discount. Bulk orders\nexceeding 50 units qualify for a 15% discount. Suppliers must provide at least 30 days prior written notice before\nimplementing price adjustments to catalog items.\n2. Delivery Terms & Incoterms 2020\nDeliveries to Rotterdam or Singapore warehouses are executed under DAP (Delivered At Place) Incoterms 2020. The\nsupplier is responsible for export licenses and freight carriage to the designated terminal. Import customs clearance,\nduties, and local port berth handling charges are borne exclusively by the buyer.\n3. Warranty & Quality Certifications\nAll original equipment spare parts carry a standard 24-month manufacturer defect warranty. Refurbished or\nreconditioned components, including turbocharger shafts and exhaust valves, carry an express 12-month warranty from\ndate of vessel commissioning.\nPage 1\n\n\n*[Citations: supplier_terms_and_leadtimes.pdf]*",
+        "retrieved_chunk_ids": [
+          "supplier_terms_and_leadtimes.pdf#chunk_12"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_018",
+        "query": "What happens if a part arrives damaged during emergency courier shipment?",
+        "category": "edge_case_multi_doc",
+        "agent_response": "Based on the official documentation:\n\n[emergency_procurement_sop.pdf]: OceanAI Maritime Operations & HR Documentation\nSOP-PROC-044: Emergency Technical Procurement & AOG Dispatch\n1. Emergency Order Classification & Approval Hierarchy\nAn emergency requisition is triggered when equipment breakdown threatens vessel sailing schedule or marine safety\ncompliance. Approval thresholds: Purchase orders under USD 10,000 may be authorized directly by the Technical\nSuperintendent. Orders between USD 10,000 and USD 50,000 require written signoff from the Fleet Operations\nManager. Any emergency requisition exceeding USD 50,000 requires direct authorization from the Fleet Director.\n2. Priority Air-Freight & Hub Surcharges\nEmergency same-day priority dispatch from the Singapore or Rotterdam central spare hubs is subject to a 20%\nwarehouse expedited handling surcharge. Direct-to-vessel courier transit must be accompanied by tracking manifests\nand IMO hazard documentation.\n3. Damaged Shipments & Defect Notification\nUpon physical receipt at port, the Chief Engineer or port agent must conduct an immediate visual and physical\ninspection. Any shipping damage, seal tampering, or dimensional discrepancies must be formally registered with\nphotographic evidence within 48 hours of cargo delivery.\nPage 1\n\n\n*[Citations: emergency_procurement_sop.pdf]*",
+        "retrieved_chunk_ids": [
+          "emergency_procurement_sop.pdf#chunk_1"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_019",
+        "query": "Calculate total quote for 10 units of CYL-8820 including priority air-freight markup.",
+        "category": "edge_case_multi_doc",
+        "agent_response": "Based on the official documentation:\n\n[supplier_terms_and_leadtimes.pdf]: OceanAI Maritime Operations & HR Documentation\nSupplier Commercial Terms & Shipping Specifications\n1. Commercial Pricing and Volume Discount Tiers\nStandard commercial pricing is listed in USD. Volume discount structures apply across certified marine hardware:\nOrders of 10 to 49 units of hydraulic pump seals or filter candles receive a mandatory 5% discount. Bulk orders\nexceeding 50 units qualify for a 15% discount. Suppliers must provide at least 30 days prior written notice before\nimplementing price adjustments to catalog items.\n2. Delivery Terms & Incoterms 2020\nDeliveries to Rotterdam or Singapore warehouses are executed under DAP (Delivered At Place) Incoterms 2020. The\nsupplier is responsible for export licenses and freight carriage to the designated terminal. Import customs clearance,\nduties, and local port berth handling charges are borne exclusively by the buyer.\n3. Warranty & Quality Certifications\nAll original equipment spare parts carry a standard 24-month manufacturer defect warranty. Refurbished or\nreconditioned components, including turbocharger shafts and exhaust valves, carry an express 12-month warranty from\ndate of vessel commissioning.\nPage 1\n\n- **Catalogue Lookup Result**: Part `CYL-8820` (Main Engine Cylinder Head Gasket Set), Unit Price: **820.00 USD**, Lead Time: **5 days**, Supplier: **Aall Marine Spares**, Stock: Singapore (8), Rotterdam (15).\n\n*[Citations: supplier_terms_and_leadtimes.pdf]*",
+        "retrieved_chunk_ids": [
+          "supplier_terms_and_leadtimes.pdf#chunk_12"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 0.77,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      },
+      {
+        "case_id": "TC_020",
+        "query": "Are refurbished turbocharger components covered under the 24-month manufacturer defect warranty?",
+        "category": "edge_case_ambiguous",
+        "agent_response": "Based on the official documentation:\n\n[supplier_terms_and_leadtimes.pdf]: OceanAI Maritime Operations & HR Documentation\nSupplier Commercial Terms & Shipping Specifications\n1. Commercial Pricing and Volume Discount Tiers\nStandard commercial pricing is listed in USD. Volume discount structures apply across certified marine hardware:\nOrders of 10 to 49 units of hydraulic pump seals or filter candles receive a mandatory 5% discount. Bulk orders\nexceeding 50 units qualify for a 15% discount. Suppliers must provide at least 30 days prior written notice before\nimplementing price adjustments to catalog items.\n2. Delivery Terms & Incoterms 2020\nDeliveries to Rotterdam or Singapore warehouses are executed under DAP (Delivered At Place) Incoterms 2020. The\nsupplier is responsible for export licenses and freight carriage to the designated terminal. Import customs clearance,\nduties, and local port berth handling charges are borne exclusively by the buyer.\n3. Warranty & Quality Certifications\nAll original equipment spare parts carry a standard 24-month manufacturer defect warranty. Refurbished or\nreconditioned components, including turbocharger shafts and exhaust valves, carry an express 12-month warranty from\ndate of vessel commissioning.\nPage 1\n\n\n*[Citations: supplier_terms_and_leadtimes.pdf]*",
+        "retrieved_chunk_ids": [
+          "supplier_terms_and_leadtimes.pdf#chunk_12"
+        ],
+        "is_grounded": true,
+        "is_correct": true,
+        "refused_appropriately": true,
+        "final_score": 1.0,
+        "failure_category": "none",
+        "diagnostic_details": "Response accurately reflected retrieved facts with correct grounding and citations."
+      }
+    ]
+  }
+]
