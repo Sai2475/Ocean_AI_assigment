@@ -3,7 +3,7 @@
 
 ---
 
-deployed in Streamlit : https://forgeai-copilot.streamlit.app/
+Deployed in Streamlit : https://forgeai-copilot.streamlit.app/
 ## 🌟 Executive Overview
 
 **ForgeAI** is an enterprise meta-engineering engine that autonomously transforms a one-paragraph operational brief and raw unstructured documents into an empirical, production-grade, self-healing AI copilot.
